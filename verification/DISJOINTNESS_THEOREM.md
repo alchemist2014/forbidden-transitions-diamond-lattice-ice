@@ -11,8 +11,7 @@ elements because n>=5).
 If b=0:
   - a=0 impossible (v=0).
   - a=±1: |S_1∩(S_1+a)|=0, |S_2∩(S_2+a)|=1, |S_3∩(S_3+a)|=2 -> total 3.
-  - |a|>=2: each row contributes at most its size minus? For a=±2: row3 gives 1, rows 1,2 give 0 -> 1;
-    for other a: 0.
+  - a not in {0,±1} (residue class): for a=±2 only row 3 intersects, giving 1; for other a, 0.
   So <=3.
 If b!=0: an intersection occurs only for y in {1,2,3} with y-b in {1,2,3}, i.e. only when
 b is a difference of two elements of {1,2,3} up to sign: b in {1,2,-1,-2} (as residues in Z_n;
