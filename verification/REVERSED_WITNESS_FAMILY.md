@@ -1,6 +1,8 @@
 # The reversed forbidden family R(F)
 
-F = union over translations v of {(s,t): |s|=|t|=5, s subset B(A_v), t cap A_v = empty}.
+F = union over translations v of F_v, where F_v = {(s,t): |s|=|t|=5, s subset B(A_v), t cap A_v = empty}.
+Here A_v is the 10-point triangular set (rows 1,2,3,4), and B(A_v) has exactly 6 points, so
+|F_v| = C(6,5)*C(N-10,5) = 6*C(N-10,5) and |F| = N*|F_v| = 6N*C(N-10,5) (disjoint by cycle 16).
 By cycle 16, |F| = 6N C(N-10,5) and the families are disjoint.
 Define R(F) = {(I(t),I(s)) : (s,t) in F}. By the reversal theorem every pair in R(F) is forbidden
 with T_n(s,t) = T_n(I(t),I(s)) = 0. |R(F)| = |F|.
