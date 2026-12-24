@@ -1,0 +1,101 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\title{Forbidden Transitions and Complete-Support Sectors in Periodic Diamond-Lattice Ice Transfer Matrices}
+\author{Jamar Johnson\thanks{Independent Researcher. ORCID 0009-0006-2122-6991. Work carried out with AI assistance (Hermes Agent with DeepSeek V4.1 Flash 1214); all computations and proofs were machine-checked where stated.}}
+\date{Draft, December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study the layer transfer matrix $T_n$ for Eulerian orientations (ice-rule configurations) of the
+diamond-lattice torus with $n^3$ cells. We show that $T_n$ is block diagonal with respect to Hamming
+weight (flux conservation), give an integral bipartite flow characterisation of the support of $T_n$
+and a cut-deficit criterion for forbidden transitions. We determine the exact set of forbidden
+transitions for $n=3$ (54 pairs, characterised by a majority-complement rule), prove that for
+$n\ge 4$ the weight-$k$ block has complete support iff $\min(k,n^2-k)\le 4$, and record the exact
+small-torus counts $6, 2970, 21031880148$ for $n=1,2,3$.
+\end{abstract}
+\section{Introduction}
+Ice-rule configurations on the diamond lattice are the Eulerian orientations of its 4-regular
+graph; the layer transfer matrix organises them by the orientation of a layer of crossing edges.
+We describe the support and the multiplicity structure of this transfer matrix, its conserved
+sectors and the exact obstruction to feasibility.
+\section{Definitions}
+$D_n$ has vertex set $\mathbb Z_n^3\times\{A,B\}$ and, for each $x\in\mathbb Z_n^3$, the four edges
+$A(x)-B(x+e)$ for $e\in\{(0,0,0),(1,0,0),(0,1,0),(0,0,1)\}$. An Eulerian orientation gives every
+vertex out-degree $2$. The layer transfer matrix $T_n$ acts on states $s\in\{0,1\}^{\mathbb Z_n^2}$
+(orientations of the $n^2$ crossing edges) with $T_n(s,t)$ equal to the number of fillings of the
+layer with incoming state $s$ and outgoing state $t$. The row constraint at a cell is
+$a+b+c=2-t$ and the column constraint is $a(x,y)+b(x-1,y)+c(x,y-1)=2-s(x,y)$ with binary $a,b,c$.
+\section{Conserved flux}
+Summing both families of constraints over the layer gives $\sum s=\sum t$ (Lemma 1), so $T_n$ is
+block diagonal in Hamming weight; the number of same-weight pairs is $\sum_k\binom{n^2}{k}^2=\binom{2n^2}{n^2}$.
+Complementing all internal variables maps a feasibility problem for $(s,t)$ to one for
+$(1-s,1-t)$, whence $T_n(s,t)=T_n(1-s,1-t)$.
+\section{Cut criterion and deficit}
+\begin{theorem}
+A pair $(s,t)$ of equal weight admits a layer filling iff for every $A\subseteq L$
+\[
+\sum_{u\in A}(2-t(u))\;\le\;\sum_{v\in N(A)}\min\bigl(2-s(v),\,\deg_A(v)\bigr).
+\]
+\end{theorem}
+Writing $a=|A|$, $b=|B(A)|$ ($\deg_A\ge2$), $c=|C(A)|$ ($\deg_A=1$), $d=\#\{v:\deg_A(v)=3\}$, the
+deficit is $D(A;s,t)=2a-2b-c-|\mathrm{supp}(t)\cap A|+|\mathrm{supp}(s)\cap B(A)|$, and using
+$3a=c+2b+d$ we obtain $D=2a-2b-c=q(A)$-type simplification: $D_{\max}(A,k)=\min(k,b)-\max(0,k+a-N)-q(A)$
+with $q(A)=a-d$. Consequently forbidden transitions exist at weight $k$ iff there is $A$ with
+$\min(b(A),N-a)>q(A)$ and $k\ge q(A)+1$; the smallest forbidden weight is
+$f(n)=1+\min\{q(A):\min(b(A),N-|A|)>q(A)\}$.
+\section{Small cases and the general sector theorem}
+For $n=2$ there are no forbidden transitions. For $n=3$ there are exactly 54 (27 at weight 4 and 27
+at weight 5); they are exactly the equal-weight pairs $s=M(t)$ with
+$M(t)(x,y)=1$ iff $t(x,y)+t(x-1,y)+t(x,y-1)\le1$; they form six translation orbits of size 9 and
+are exchanged by complement; the two classes have $(a,b,c,k)=(5,4,5,4)$ and $(4,5,2,5)$.
+\begin{theorem}
+For every $n\ge4$ and $0\le k\le n^2$, the weight-$k$ block of $T_n$ has complete support iff
+$\min(k,n^2-k)\le4$. Consequently exactly ten sectors are completely supported and $n^2-9$ sectors
+contain forbidden transitions.
+\end{theorem}
+The proof combines the row-decomposition lower bound (for $q(A)\le3$ one has
+$\min(b,N-a)\le q$ when $n\ge4$) with an explicit triangular obstruction $A_n=\{(x,y):0\le y\le3,\ -y\le x\le0\}$
+($a=10,d=6,q=4$, $b=6$ for $n\ge5$ and $b=9$ for $n=4$) giving $D_{\max}(A_n,k)>0$ for
+$5\le k\le n^2-9$, together with complement symmetry.
+\section{Exact enumeration}
+$|E_1|=6$, $|E_2|=2970$ (two independent computations: brute force over $6^8$ choices and the
+layer transfer matrix), and $\operatorname{tr}(T_3^3)=21{,}031{,}880{,}148$ (512-state transfer matrix;
+sector traces palindromic). The values are not found in OEIS (query of 2026-12-24).
+\section{Computational verification}
+All statements above were subsequently checked by exhaustive enumeration at $n=3,4$ and by
+row-dynamic programming at $n=6$; per-weight capacities at $n=4$ are $k=5:1028$, $6:7572$,
+$7:18300$, $8:23372$, $9:18300$, $10:7572$, $11:1028$ (total 77{,}172 positive subset-weight pairs;
+maximum deficit 4).
+\section{Further questions}
+Exact counts $Z(n,k)$ of forbidden pairs for $n\ge4$, the structure of the minimal obstruction at
+$k=5$, and the relation of the transfer-matrix support to finite-torus entropy bounds remain open.
+\section{Reproducibility}
+Code and certificates in \texttt{diamond-package/}: \texttt{ice\_enum.py}, \texttt{ice\_transfer.py},
+\texttt{ice\_n3.py}, \texttt{f\_sector.c}, \texttt{SECTOR\_VALIDATION.json}, \texttt{MISSING\_54\_ENTRIES.csv}.
+
+\section{Flow certificate lemma}
+Let $r(u)=2-t(u)$, $c(v)=2-s(v)$ and $D=\sum r=\sum c$ (equal weight). In the bipartite network
+$s\to u$ of capacity $r(u)$, unit capacity on the layer edges and $v\to t$ capacity $c(v)$, a cut
+with source side $\{s\}\cup A\cup B$ has capacity $D-r(A)+e(A,R\setminus B)+c(B)$. Minimising over $B$
+separable in $v$ gives $D-r(A)+\sum_v \min(c(v),\deg_A(v))$. Hence a flow of value $D$ exists
+(integral, by max-flow/min-cut) iff $r(A)\le\sum_v\min(c(v),\deg_A(v))$ for all $A\subseteq L$.
+\section{Quantitative bound}
+For the triangular witness $A_n$ ($a=10,b=6,q=4$) every pair with $|s|=|t|=5$,
+$\operatorname{supp}(t)\cap A_n=\emptyset$ and $\operatorname{supp}(s)\subseteq B(A_n)$ has
+deficit $D(A_n;s,t)=1>0$ and is forbidden. Hence $Z(n,5)\ge 6\binom{n^2-10}{5}$ for $n\ge5$
+(and $Z(4,5)\ge 756$ with the wraparound witness $b=9$). By complement symmetry the same bound
+holds at weight $n^2-5$.
+\section*{References}
+[1] E. H. Lieb, Residual entropy of square ice, Phys. Rev. 162 (1967) 162.
+[2] R. J. Baxter, Exactly Solved Models in Statistical Mechanics, Academic Press, 1982.
+[3] M. Isaev, B. D. McKay, R.-R. Zhang, arXiv:2409.04989.
+[4] Z. Chen, S. Ran, arXiv:2608.07613.
+[5] S. Srimani, J. Verstra\^ete, J. Yang, arXiv:2611.29726.
+\end{document}

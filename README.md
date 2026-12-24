@@ -1,0 +1,49 @@
+# Forbidden transitions and complete-support sectors in periodic diamond-lattice ice transfer matrices
+
+Structural results on the layer transfer matrix T_n of the diamond-lattice torus (Eulerian
+orientations / ice-rule configurations), exact small-torus counts, and a complete-support
+classification of its weight sectors.
+
+## Results
+
+- Flux conservation: every nonzero entry of T_n has |s| = |t| (Hamming weight is preserved).
+- Complement symmetry: T_n(s,t) = T_n(1-s,1-t).
+- Integral bipartite flow characterisation of the support of T_n (cut criterion).
+- Deficit formula Dmax(A,k) = min(k,b) - max(0,k+a-N) - q(A), q(A)=a-d;
+  first forbidden weight f(2)=infty, f(3)=4, f(n)=5 for all n>=4.
+- Complete-support theorem: for n>=4 the weight-k block has complete support iff min(k,N-k)<=4
+  (N=n^2); exactly ten complete sectors and N-9 sectors with forbidden transitions.
+- Exact n=3 classification: 54 forbidden equal-weight pairs (27 at weight 4, 27 at weight 5),
+  six translation orbits of size 9, characterisation s = M(t) (majority rule).
+- Exact counts: |E_1|=6, |E_2|=2970 (two independent methods), |E_3|=21,031,880,148 = tr(T_3^3);
+  T_3 has 512 states, 48,566 nonzeros; the 54 missing same-weight transitions are listed in data/.
+- Quantitative: Z(n,5) >= 6*C(n^2-10,5) for n>=5; Z(4,5) >= 756.
+
+## Contents
+
+- `paper/main.tex`, `paper/main.pdf` (draft; 3 pages), `paper/references.bib`
+- `src/`: ice_enum.py (brute force n=1,2), ice_transfer.py (layer transfer n=1,2),
+  ice_n3.py (n=3 transfer matrix and trace), f_sector.c (subset enumeration)
+- `data/`: SECTOR_VALIDATION.json, MISSING_54_ENTRIES.csv, GENERAL_SECTOR_TESTS.csv,
+  FORBIDDEN_WITNESSES.json
+- `verification/`: written proofs (flux conservation, cut/flow lemma, lower bound, complete
+  support theorem, majority-rule characterization, novelty audit)
+- `REPRODUCE.sh`, `requirements.txt`, `CHECKSUMS`, `METHODOLOGY.md`
+
+## Reproduce
+
+    bash REPRODUCE.sh
+
+runs the small enumerations (n=1,2 expected 6 and 2970) and rechecks the n=3 transfer matrix
+trace (21,031,880,148) and the 54 missing transitions. Requires Python 3 with numpy.
+
+## AI disclosure
+
+The mathematics, proofs and computations were produced in an AI-assisted research campaign
+(Hermes Agent with DeepSeek V4.1 Flash 1214, with independent adversarial reviews also by the
+model) under the direction of Jamar Johnson. All claims were cross-checked by independent
+computations where possible. Independent human review is pending.
+
+## Citation
+
+See CITATION.cff. License: Apache-2.0 (code), CC BY 4.0 (manuscript).

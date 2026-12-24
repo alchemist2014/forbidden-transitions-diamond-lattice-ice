@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+authors:
+  - family-names: Johnson
+    given-names: Jamar
+    orcid: "https://orcid.org/0009-0006-2122-6991"
+title: "Forbidden transitions and complete-support sectors in periodic diamond-lattice ice transfer matrices"
+version: 1.0.0
+date-released: "2026-12-24"
+license: Apache-2.0
+repository-code: "https://github.com/alchemist2014/forbidden-transitions-diamond-lattice-ice"
+keywords:
+  - diamond lattice
+  - ice model
+  - transfer matrix
+  - Eulerian orientations
+  - enumerative combinatorics
