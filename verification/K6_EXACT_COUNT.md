@@ -9,3 +9,11 @@ Exhaustive counts (all C(N,6) 6-subsets):
 Overlap = 2N in each case (50 = 2*25, 72 = 2*36, 98 = 2*49), hence
   |S_5| = 3N(N-5) - 2N = N(3N - 17).
 The 147 (3N) distinct 5-point supports at n=7 confirm S_b+v are pairwise distinct.
+
+## Exact size of the five-point k=6 family
+
+Structure (exhaustive n=5,6,7): of the N(3N-17) admissible s, exactly N special ones contain three
+of the A_b+v sets (union size 7); all others contain exactly one (union size 5). Hence
+  |F6b| = (N(3N-17) - N) * C(N-5,6) + N * C(N-7,6)
+        = N(3N-18) * C(N-5,6) + N * C(N-7,6).
+Verified: n=5: 55,697,100; n=6: 2,402,651,160; n=7: 44,877,311,206.
