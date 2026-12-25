@@ -11,3 +11,7 @@ Union of the five-point family F6b with its reversal R(F6b): 110,862,800.
 Hence the minimal sets do not generate all violated pairs (reversal pairs need non-minimal A);
 exact Z(5,6) = union over all 21,480 qualifying sets, not yet computed.
 Lower bounds: Z(5,6) >= 110,862,800.
+
+Correction detail: the 21,480 qualifying sets = 20,505 with a<=19 (the earlier filter) plus 75 sets
+of type (a,q,b)=(20,4,20) (75 = 3N). The 75 size-20 sets arise because |t cap A| = 1 is allowed
+when |s cap B| = 6: D = 6 - 1 - 4 = 1 > 0.
