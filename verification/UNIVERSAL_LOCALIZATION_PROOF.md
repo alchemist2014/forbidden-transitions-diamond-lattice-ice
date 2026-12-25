@@ -11,16 +11,9 @@ Lemma 3 (component additivity). Define adjacency on L: two vertices adjacent iff
    components then right neighbourhoods are pairwise disjoint, d(A)=Σd(A_i), q(A)=Σq(A_i),
    B(A)=⊔B(A_i), and D(A;s,t)=ΣD(A_i;s,t). Hence some component has positive deficit; take it
    connected. (Elementary; verified.)
-Lemma 4 (sparse localization). Let A be connected with D(A;s,t)>0, q=4, and suppose A has an
-   empty row. Then: (i) no row is full (empty+full row ⇒ q≥n by the telescoping row inequality;
-   n≥5>4); (ii) every occupied row is partial, hence contributes ≥1 to q ⇒ ≤4 occupied rows;
-   (iii) with an empty row no column is full; by the transposed (x<->y) inequality every
-   occupied column is partial ⇒ ≤4 occupied columns; (iv) A connected in the triangular
-   adjacency ⇒ the occupied rows form a cyclic interval and the occupied columns form a cyclic
-   interval (projections of a connected set are connected in each cycle). Hence A lies in a
-   translated cyclic 4x4 box.
-   Status: proof sketch valid modulo (a) the transposed inequality and (b) the projection
-   argument; verified exhaustively at n=5 (1100 local; 800 dense; none mixed).
+Lemma 4 (sparse localization). PROVED in SPARSE_LOCALIZATION_THEOREM.md (column decomposition
+   dual to the row decomposition; Lemma S2 no empty+full row; S3 box; S4 connected reduction).
+   Verified exhaustively at n=5 (1100 local; 800 dense; none mixed; column inequalities 0 violations).
 Lemma 5 (dense reversal). If A is dense, A'=I(R\B(A)) has an empty row and
    D(A';I(t),I(s))>0 (DENSE_REVERSAL_LEMMA.md).
 Theorem (universal localization). For n>=5 every violated weight-5 pair (s,t) has either a
@@ -32,5 +25,5 @@ Theorem (exact enumeration). Using the exhaustive 4x4 classification (129 qualif
    reversal also in R(F*). Hence forbidden pairs = F* ∪ R(F*) and
    Z(n,5) = 6N[C(N-5,5)+C(N-7,5)] - 36N^2 + 573N,  N=n^2, n>=5.
    Verified exactly at n=5 (3,602,625 by two independent enumerations).
-   General n: the finite classification is n-independent (same 129 shapes), and the universal
-   reduction is proved modulo the two sketched items in Lemma 4.
+   General n: the finite classification is n-independent (same 129 shapes) and Lemma 4 is proved;
+   the intersection formula S(n)=36N-573 verified for n=5,6,7,8,9,10,12,15 (shift count).
