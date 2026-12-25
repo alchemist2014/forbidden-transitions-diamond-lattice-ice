@@ -28,3 +28,10 @@ qualifying (q<=5, b>=6, a<=19) at n=5: 20,505; dense (all 5 rows and 5 cols occu
 A'=I(R\B(A)) with an empty row (1,800). The remaining 1,160 dense sets have no full row: all
 rows partial with q = 5 = n (each row contributes exactly 1), a case that cannot occur for
 q=4 < n. Handling these is the remaining obstruction to a k=6 localization.
+
+## The 1,160 all-partial dense q=5 sets at n=5
+
+(a,q,b) distribution starts (7,5,6)x25, (8,5,6)x50, (8,5,7)x25, (9,5,6)x25, ... (10,5,10)x5.
+Samples: {(0,0),(0,4),(1,3),(1,4),(2,2),(3,1),(4,0)} - a diagonal staircase
+{(x,-x) : x in Z_5} plus extra points. These are new k=6 obstruction shapes (not in the k=5 list)
+and have no full row, so the dense reversal does not turn them sparse.
