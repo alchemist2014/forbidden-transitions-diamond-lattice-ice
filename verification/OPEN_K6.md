@@ -13,3 +13,8 @@ Computational findings at n=5:
 Open:
 - Localization for q=5 at n=5 (q = n case, diagonal-type) and for n>=6 (q=5<n).
 - Exact Z(n,6); overlaps among the k=6 families.
+
+## Reversal of the all-partial dense q=5 sector at n=5
+The 1,160 all-partial dense q=5 sets have reversals A'=I(R\B(A)) that are again q=5 (distribution
+a' 7..19, b' 6..15). So the q=5 all-partial sector is closed under reversal; dense reversal does
+not map it to the q=4 sparse family.
