@@ -23,3 +23,10 @@ not map it to the q=4 sparse family.
 The 21 translation classes of 6-point sets with d=1, b=6 in the 6x6 box all have width <=3 and
 height <=3 (coordinates 0..3), so each fits a 4x4 box. This is consistent with a k=6 localization
 theorem for n>=6 (where q=5<n); at n=5 the diagonal-type q=n obstructions are the exception.
+
+## DeepSeek worker P1 (k=6 localization) — suggestions (unproved)
+Suggests a "compression/shifting" lemma: for q(A) <= q0 < n there is A0 subset A with q<=q0, |B|>=k
+and bounded span (box side D), the key step being a "wrapping dichotomy" for S with
+|S|-|N(S)| = q < n meeting every row and column. Expects (a) yes for n>=6, (b) n=5 diagonal sector
+needs separate handling, (c) exact Z(5,6) via per-s enumeration of forbidden t. Not proved.
+Worker tokens: 1390 in / 2609 out.
