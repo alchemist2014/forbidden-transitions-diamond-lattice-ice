@@ -35,3 +35,10 @@ q=4 < n. Handling these is the remaining obstruction to a k=6 localization.
 Samples: {(0,0),(0,4),(1,3),(1,4),(2,2),(3,1),(4,0)} - a diagonal staircase
 {(x,-x) : x in Z_5} plus extra points. These are new k=6 obstruction shapes (not in the k=5 list)
 and have no full row, so the dense reversal does not turn them sparse.
+
+## Diagonal-type k=6 obstructions (n=5)
+
+The diagonal D_n = {(x,-x)} has a=n, d=0, q=n, b=n: for s=B(D), t disjoint, D = n - n = 0, so the
+bare diagonal does not violate k=6 at n=5. Adding two points (a=7, d=2, q=5, b=6), e.g.
+A = {(0,0),(0,4),(1,3),(1,4),(2,2),(3,1),(4,0)}, gives D = 6 - 0 - 5 = 1 > 0 with s = B(A).
+Max-flow check at n=5: 30/30 infeasible. Note q = n = 5 at n=5; for n >= 6 the diagonal has q=n>5.
