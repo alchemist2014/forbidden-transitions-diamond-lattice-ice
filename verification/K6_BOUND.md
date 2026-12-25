@@ -19,3 +19,5 @@ give D = 6-0-5 = 1 > 0. Disjointness of s-sets gives
    Z(n,6) >= N*C(N-7,6) + 15N*C(N-6,6)   (n>=5; at n=5: 464,100 + 15*25*27,132 = 10,638,600).
 Max-flow check at n=5: 40/40 random samples from the 6x6 shapes are infeasible.
 Values of N*C(N-7,6)+15N*C(N-6,6): n=5: 10,638,600; n=6: 337,739,220; n=7: 4,737,937,204.
+
+Asymptotics: N*C(N-7,6) + 15N*C(N-6,6) ~ 16N^7/720 = N^7/45 (1+o(1)), N = n^2.
