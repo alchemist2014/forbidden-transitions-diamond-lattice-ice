@@ -112,6 +112,20 @@ $576,5400,19548$ pairs for $n=4,5,6$ respectively; hence
 Z(n,5)\;\ge\;12n^2\binom{n^2-10}{5}-36n^4 \;=\; \frac{N^6}{10}(1+o(1))\quad(N=n^2).
 \]
 
+
+\section{The exact weight-five count}
+Combining the $4\times4$ localization with the exhaustive classification of the $129$ qualifying
+subsets of a $4\times4$ box (all with $q=4$; every weight-$5$ support translates to one of six
+shapes and its reduced certificate is contained in the box), one obtains, for $n\ge5$,
+\[
+Z(n,5)\;=\;6N\Bigl[\binom{N-5}{5}+\binom{N-7}{5}\Bigr]-36N^2+573N,\qquad N=n^2,
+\]
+with $Z(n,N-5)=Z(n,5)$. The coefficient $573$ is the number of forbidden relative displacements
+between the six certificate shapes; they lie in $dx\in[0,4]$, $dy\in[-6,-2]$, so reduction mod $n$
+is injective for $n\ge7$, and $n=5,6$ are checked directly. In particular
+$Z(n,5)\sim N^6/10$ and $Z(n,5)/\binom{N}{5}^2\sim 1440/N^4$.
+For weight six the seven-point witness gives $Z(n,6)\ge N\binom{N-7}{6}$.
+
 \section*{References}
 [1] E. H. Lieb, Residual entropy of square ice, Phys. Rev. 162 (1967) 162.
 [2] R. J. Baxter, Exactly Solved Models in Statistical Mechanics, Academic Press, 1982.
