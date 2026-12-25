@@ -35,3 +35,9 @@ or a faster bitset scheme. Still open.
 ## Z(5,7) Monte Carlo estimate
 20,000 random (s,t) pairs of 7-subsets: 1,209 violated, fraction 0.0604 +- 0.0017 (1 s.e.).
 Estimate Z(5,7) ~ 1.397e10 +- 0.04e10 (total pair space 480,700^2 = 2.31e11).
+
+## Z(5,7) exact (chunked bitset computation)
+241 chunks of the s-enumeration (k7_chunked.c, 2,000 s per chunk, ~52-57 s each; ~4 h total):
+sum = 6,034,849,325. So Z(5,7) = 6,034,849,325 (fraction 2.6117% of the 480,700^2 pairs).
+The chunked code was validated on k=6 (returns 296,516,825 exactly). The corrected Monte Carlo
+estimate (5.5e9) is within ~2 s.e. of this value.

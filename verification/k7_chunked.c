@@ -1,0 +1,56 @@
+#include <stdio.h>
+#include <stdint.h>
+#include <stdlib.h>
+#include <string.h>
+#include <omp.h>
+static int N=25,k=7;
+static uint32_t *Sk; static int nk;
+static uint32_t *Am,*Bm; static int *Qm; static int nA;
+int main(int argc,char**argv){
+  int start=atoi(argv[1]), count=atoi(argv[2]);
+  // enumerate k-subsets
+  nk=0; Sk=malloc(500000*4);
+  for(uint32_t m=0;m<(1u<<25);m++) if(__builtin_popcount(m)==k) Sk[nk++]=m;
+  Am=malloc(300000*4); Bm=malloc(300000*4); Qm=malloc(300000*4); nA=0;
+  for(uint64_t m=0;m<(1ULL<<25);m++){
+    int a=__builtin_popcountll(m); int deg[25]={0};
+    for(int i=0;i<N;i++) if((m>>i)&1){int x=i/5,y=i%5; deg[x*5+y]++; deg[((x+1)%5)*5+y]++; deg[x*5+((y+1)%5)]++;}
+    int d=0,b=0; uint32_t B=0;
+    for(int i=0;i<N;i++){ if(deg[i]==3)d++; if(deg[i]>=2){b++; B|=1u<<i;} }
+    int q=a-d; int mn=b<k?b:k; int ov=k+a-N; if(ov<0)ov=0;
+    if(mn-ov-q>0){ Am[nA]=(uint32_t)m; Bm[nA]=B; Qm[nA]=q; nA++; }
+  }
+  int W=(nk+63)/64;
+  int BLK=1500;
+  uint64_t *acc=malloc((size_t)count*W*8);
+  memset(acc,0,(size_t)count*W*8);
+  uint64_t *T=malloc((size_t)BLK*9*W*8);
+  printf("nk=%d nA=%d W=%d acc=%.2fGB T=%.2fGB\n",nk,nA,W,(double)count*W*8/1e9,(double)BLK*9*W*8/1e9); fflush(stdout);
+  double t0=omp_get_wtime();
+  for(int b0=0;b0<nA;b0+=BLK){
+    int bn=(nA-b0<BLK)?(nA-b0):BLK;
+    #pragma omp parallel for schedule(dynamic,16)
+    for(int i=0;i<bn;i++){
+      uint64_t *base=T+(size_t)i*9*W; memset(base,0,(size_t)9*W*8);
+      uint32_t A=Am[b0+i];
+      for(int q=0;q<nk;q++){ int c=__builtin_popcount(Sk[q]&A); for(int j=c;j<=k;j++) base[(size_t)j*W+(q>>6)]|=1ULL<<(q&63); }
+    }
+    #pragma omp parallel for schedule(dynamic,8)
+    for(int si=0; si<count; si++){
+      int q=start+si; if(q>=nk) continue;
+      uint32_t s=Sk[q];
+      uint64_t *ac=acc+(size_t)si*W;
+      for(int i=0;i<bn;i++){
+        int j=__builtin_popcount(s&Bm[b0+i])-Qm[b0+i]-1;
+        if(j<0) continue;
+        uint64_t *src=T+((size_t)i*9+j)*W;
+        for(int w=0;w<W;w++) ac[w]|=src[w];
+      }
+    }
+  }
+  long long tot=0;
+  for(int si=0;si<count;si++){ int q=start+si; if(q>=nk) continue;
+    uint64_t *ac=acc+(size_t)si*W; long long c=0; for(int w=0;w<W;w++) c+=__builtin_popcountll(ac[w]); tot+=c; }
+  printf("chunk %d..%d total %lld  (%.1f s)\n",start,start+count,tot,omp_get_wtime()-t0);
+  return 0;
+}
