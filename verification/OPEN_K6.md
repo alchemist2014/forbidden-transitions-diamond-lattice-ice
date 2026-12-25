@@ -18,3 +18,8 @@ Open:
 The 1,160 all-partial dense q=5 sets have reversals A'=I(R\B(A)) that are again q=5 (distribution
 a' 7..19, b' 6..15). So the q=5 all-partial sector is closed under reversal; dense reversal does
 not map it to the q=4 sparse family.
+
+## All 21 six-point q=5 shapes fit a 4x4 box
+The 21 translation classes of 6-point sets with d=1, b=6 in the 6x6 box all have width <=3 and
+height <=3 (coordinates 0..3), so each fits a 4x4 box. This is consistent with a k=6 localization
+theorem for n>=6 (where q=5<n); at n=5 the diagonal-type q=n obstructions are the exception.
