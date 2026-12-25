@@ -48,3 +48,7 @@ n=3: Z(3,1)=Z(3,2)=Z(3,3)=0; Z(3,4)=27; Z(3,5)=27; Z(3,6)=Z(3,7)=Z(3,8)=0.
 n=4: Z(4,4)=0 (complete support).
 
 Symmetry completion at n=4: Z(4,10)=1,175,008=Z(4,6); Z(4,12)=0=Z(4,4).
+
+## Z(5,8): feasibility probe
+nA(k=8) = 1,304,980; average active A per s = 9,601 (sampled); nk = 1,081,575; W = 16,900.
+Estimated OR traffic ~2.8 PB -> ~80 h with the current scheme. Needs a smarter algorithm.
