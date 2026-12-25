@@ -63,3 +63,9 @@ with the saved memory traffic.
 ## Z(5,7) confirmed by a second independent implementation
 Dominance-reduced chunked computation (k7_dom_chunked.c, chunks of 20,000, 25 chunks, ~30 min)
 gives total 6,034,849,325, identical to the 241-chunk k7_chunked run.
+
+## Z(5,8) exact
+Chunked dominance-reduced computation (k8_dom2, chunks of 50,000 over the 1,081,575 8-subsets):
+5 chunks on the laptop (0..250000) + 17 chunks on a rented Vast.ai 96-core box (250000..1081575).
+Coverage 0..1100000 with no gaps/overlaps. Total = 56,878,001,090.
+Check: Monte Carlo 20,000 random pairs gives 0.0481 violated vs exact 0.0486 (1 se).
