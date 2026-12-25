@@ -31,3 +31,7 @@ Violation |s cap B(A)| - |t cap A| - q > 0 with j = |s cap B| - q - 1 is equival
 has 4,000-14,000 members, 1,300-1,800 inclusion-minimal. So the violated t's are those disjoint
 from at least one minimal D; counting needs either inclusion-exclusion over ~1,600 minimal D's
 or a faster bitset scheme. Still open.
+
+## Z(5,7) Monte Carlo estimate
+20,000 random (s,t) pairs of 7-subsets: 1,209 violated, fraction 0.0604 +- 0.0017 (1 s.e.).
+Estimate Z(5,7) ~ 1.397e10 +- 0.04e10 (total pair space 480,700^2 = 2.31e11).
