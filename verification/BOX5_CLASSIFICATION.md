@@ -7,3 +7,8 @@ obstruction at n>=6 has an empty row or column, then q=5<n forces <=5 occupied r
 columns, i.e. a cyclic 5x5 box.
 Supporting evidence: random dense search at n=6 (200,000 dense subsets) found no q<=5, b>=6 set;
 hill climbing over dense sets at n=6 reached only q=6 (e.g. the diagonal plus (4,5),(5,5)).
+
+## Minimal weight-six obstructions in the 5x5 box
+Of the 3,400 qualifying sets (q<=5, |B|>q), 3,400 all satisfy min(6,b)-q>0. Inclusion-minimal
+ones: 54 = 33 of type (q=4,a=5,b=5) + 21 of type (q=5,a=6,b=6). The 21 six-point shapes are
+exactly the 21 translation classes found in the 6x6 box (all fit in 5x5).
