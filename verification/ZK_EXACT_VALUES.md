@@ -41,3 +41,8 @@ Estimate Z(5,7) ~ 1.397e10 +- 0.04e10 (total pair space 480,700^2 = 2.31e11).
 sum = 6,034,849,325. So Z(5,7) = 6,034,849,325 (fraction 2.6117% of the 480,700^2 pairs).
 The chunked code was validated on k=6 (returns 296,516,825 exactly). The corrected Monte Carlo
 estimate (5.5e9) is within ~2 s.e. of this value.
+
+## Small cases (zk_exact.c)
+n=3: Z(3,1)=Z(3,2)=Z(3,3)=0; Z(3,4)=27; Z(3,5)=27; Z(3,6)=Z(3,7)=Z(3,8)=0.
+(Total 54 forbidden pairs at n=3 = 27 at weight 4 + 27 at weight 5, matching the n=3 classification.)
+n=4: Z(4,4)=0 (complete support).
