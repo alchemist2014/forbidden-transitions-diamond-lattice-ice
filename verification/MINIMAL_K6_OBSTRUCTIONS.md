@@ -20,3 +20,11 @@ Enumerating all 6-subsets of a 6x6 box with d=1, b=6 (q=5) gives 21 translation 
 3 classes found in the 4x4 box are not exhaustive for k=6. The k=6 minimal-obstruction
 classification needs the same universal-localization argument as k=5 (which used q=4 < n); for
 q=5 the inequality q<n fails at n=5, so the localization question is open.
+
+## n=5 density split for q<=5 (C enumeration)
+
+qualifying (q<=5, b>=6, a<=19) at n=5: 20,505; dense (all 5 rows and 5 cols occupied): 2,960
+(2,935 with q=5). Of the dense ones, 1,800 have a full row, and exactly those have reversal
+A'=I(R\B(A)) with an empty row (1,800). The remaining 1,160 dense sets have no full row: all
+rows partial with q = 5 = n (each row contributes exactly 1), a case that cannot occur for
+q=4 < n. Handling these is the remaining obstruction to a k=6 localization.
