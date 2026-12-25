@@ -17,3 +17,11 @@ of the A_b+v sets (union size 7); all others contain exactly one (union size 5).
   |F6b| = (N(3N-17) - N) * C(N-5,6) + N * C(N-7,6)
         = N(3N-18) * C(N-5,6) + N * C(N-7,6).
 Verified: n=5: 55,697,100; n=6: 2,402,651,160; n=7: 44,877,311,206.
+
+## Union of the five-point family with its reversal at n=5
+
+Exact computation (C, k6_union.c: all pairs of F6b and their reversals, sorted, deduplicated;
+111,394,200 keys, 10.6 s):
+  |F6b| = 55,697,100;  |F6b union R(F6b)| = 110,862,800;  |F6b cap R(F6b)| = 531,400.
+Hence Z(5,6) >= 110,862,800 from the five-point family alone (before adding the six-point
+shapes, the ten-point A and the diagonal-type sets).
