@@ -129,6 +129,19 @@ obstructions with $a=6$, $d=1$, $q=5$ (21 translation classes in a $6\times6$ bo
 distinct $B$-translation classes with $|B\cap(B+w)|\le4$ and $B(A_7)$ not among them) give
 $Z(n,6)\ge N\binom{N-7}{6}+15N\binom{N-6}{6}$.
 
+
+\section{Weight six: localization and minimal obstructions}
+For $|s|=|t|=6$ the deficit condition $D(A;s,t)>0$ forces $q(A)\in\{4,5\}$. If $q=4$ the weight-five
+localization applies. If $q=5$ and $A$ has an empty row, then no row is full (an empty and a full
+row force $q\ge n$), so at most five rows and (dually) at most five columns are occupied, and
+connectedness makes them cyclic intervals: $A$ lies in a translated cyclic $5\times5$ box. If
+$q=5$ and $A$ has no empty row, then some row is full (else $q\ge n$), so $B(A)$ contains a full
+row and the reversal $A'=I(R\setminus B(A))$ has an empty row with $D(A';I(t),I(s))>0$. Hence for
+$n\ge6$ every violated weight-six pair has a certificate for $(s,t)$ or $(I(t),I(s))$ in a
+translated $5\times5$ box. Exhaustive enumeration of the $5\times5$ box gives $3{,}400$
+qualifying subsets ($q\le5$, $|B|>q$), of which $54$ are inclusion-minimal: $33$ of type
+$(q,a,b)=(4,5,5)$ and $21$ of type $(5,6,6)$.
+
 \section*{References}
 [1] E. H. Lieb, Residual entropy of square ice, Phys. Rev. 162 (1967) 162.
 [2] R. J. Baxter, Exactly Solved Models in Statistical Mechanics, Academic Press, 1982.
