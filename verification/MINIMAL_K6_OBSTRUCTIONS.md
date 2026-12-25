@@ -1,0 +1,15 @@
+# Minimal weight-six obstruction shapes in the 4x4 box
+
+Exhaustive over the 823 subsets of {0..3}^2 with q<=5 and |B|>q; minimal (by inclusion) subsets
+that can violate a weight-6 cut (min(6,b)-q>0) number 24:
+ 16 of type (q=4, a=5, b=5)  (the five-point certificates S_b, already used at k=5)
+  8 of type (q=5, a=6, b=6)  in 3 translation classes (multiplicities 2,4,2):
+   A = {(0,0),(0,1),(1,0),(1,1),(1,2),(2,1)},  B(A) = {(0,1),(1,0),(1,1),(1,2),(2,1),(2,2)}
+   B = {(0,2),(0,3),(1,0),(1,1),(1,2),(2,0)},  B(B) = {(0,3),(1,1),(1,2),(1,3),(2,0),(2,1)}
+   C = {(0,1),(0,2),(1,1),(2,0),(2,1),(3,0)},  B(C) = {(0,2),(1,1),(1,2),(2,1),(3,0),(3,1)}
+Each has a=6, d=1, q=5, b=6. The three B-sets are pairwise non-translate; each has
+|B ∩ (B+w)| <= 3 for w != 0 (so translates are disjoint).
+
+Consequence: for k=6, s=B(X)+v, t any 6-subset of comp(X+v) gives D = 6-0-5 = 1 > 0, so
+   Z(n,6) >= N*C(N-7,6) + 3N*C(N-6,6)   (families with distinct s-sets: A7's B plus the 3 new).
+(Values: n=5: 464,100 + 3*25*C(19,6) = 464,100 + 2,034,900 = 2,499,000; n=6: 17,100,720 + 3*36*C(30,6).)
