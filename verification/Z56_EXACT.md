@@ -10,3 +10,10 @@ Result: Z(5,6) = 296,516,825.
 
 Checks: >= lower bound 110,862,800 (five-point family with reversal); > union over the 225
 inclusion-minimal sets (60,639,000); fraction of all pairs C(25,6)^2 = 31,364,410,000 is 0.945%.
+
+## Second independent computation (t-loop)
+
+k6_exact_n5_b.c: for each t (177,100) and each qualifying A, m = q(A) + |t cap A| + 1; take the
+union over A of {s : |s cap B(A)| >= m} (bitsets over s, 4,305 distinct B sets). Result:
+Z(5,6) = 296,516,825, identical to the s-loop computation. (An earlier run gave 582,035,750
+because |t cap B| was used instead of |t cap A|; fixed.)
