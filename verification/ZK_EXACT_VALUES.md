@@ -59,3 +59,7 @@ so (A,j) is dominated. Sampling 3 random s at k=7: active 2085/2923/2467, undomi
 192/162/152 - a ~14x reduction. This could speed up k=7 (independent re-check) and make k=8
 feasible (~80 h / 14 ~ 6 h). Filtering costs O(na^2) per s (~6e6 ops) which is cheap compared
 with the saved memory traffic.
+
+## Z(5,7) confirmed by a second independent implementation
+Dominance-reduced chunked computation (k7_dom_chunked.c, chunks of 20,000, 25 chunks, ~30 min)
+gives total 6,034,849,325, identical to the 241-chunk k7_chunked run.
