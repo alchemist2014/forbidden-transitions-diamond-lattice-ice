@@ -24,3 +24,10 @@ needed; zk_exact currently segfaults on allocation for this case.
 Average active A per s at k=7: 2,183 (sample of 300 s). With nk=480,700 and W=7,511 the OR work is
 about 7.9e12 word operations and ~63 TB of memory traffic: hours with the naive bitset scheme.
 Needs dominance reduction (drop dominated (A,j) constraints) or a chunked design; not yet done.
+
+## Z(5,7): avoidance-set representation
+Violation |s cap B(A)| - |t cap A| - q > 0 with j = |s cap B| - q - 1 is equivalent to
+"t avoids some D subset A with |D| = a - j". Sampling 5 random s: the family F(s) of such D
+has 4,000-14,000 members, 1,300-1,800 inclusion-minimal. So the violated t's are those disjoint
+from at least one minimal D; counting needs either inclusion-exclusion over ~1,600 minimal D's
+or a faster bitset scheme. Still open.
