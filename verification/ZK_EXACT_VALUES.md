@@ -19,3 +19,8 @@ Z(n,k)=Z(n,N-k)).
 nA(k=7)=225,830; nk=C(25,7)=480,700; W=7,511. The table nA x 9 x W x 8 bytes is ~122 GB.
 A chunked implementation (split A into blocks of ~2,000, or recompute bitsets per block) is
 needed; zk_exact currently segfaults on allocation for this case.
+
+## Z(5,7) cost estimate
+Average active A per s at k=7: 2,183 (sample of 300 s). With nk=480,700 and W=7,511 the OR work is
+about 7.9e12 word operations and ~63 TB of memory traffic: hours with the naive bitset scheme.
+Needs dominance reduction (drop dominated (A,j) constraints) or a chunked design; not yet done.
