@@ -14,3 +14,8 @@ New exact values:
 Z(4,5)=128,976; Z(4,6)=1,175,008; Z(4,7)=3,747,904; Z(4,8)=5,413,164.
 Symmetry checks: Z(4,11)=Z(4,5)=128,976; Z(4,9)=Z(4,7)=3,747,904 (consistent with
 Z(n,k)=Z(n,N-k)).
+
+## Z(5,7): memory note
+nA(k=7)=225,830; nk=C(25,7)=480,700; W=7,511. The table nA x 9 x W x 8 bytes is ~122 GB.
+A chunked implementation (split A into blocks of ~2,000, or recompute bitsets per block) is
+needed; zk_exact currently segfaults on allocation for this case.
