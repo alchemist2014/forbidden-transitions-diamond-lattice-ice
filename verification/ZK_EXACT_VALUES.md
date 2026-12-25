@@ -52,3 +52,10 @@ Symmetry completion at n=4: Z(4,10)=1,175,008=Z(4,6); Z(4,12)=0=Z(4,4).
 ## Z(5,8): feasibility probe
 nA(k=8) = 1,304,980; average active A per s = 9,601 (sampled); nk = 1,081,575; W = 16,900.
 Estimated OR traffic ~2.8 PB -> ~80 h with the current scheme. Needs a smarter algorithm.
+
+## Dominance reduction of active constraints
+If A' subset A and j' >= j then {t: |t cap A| <= j} is contained in {t: |t cap A'| <= j'},
+so (A,j) is dominated. Sampling 3 random s at k=7: active 2085/2923/2467, undominated
+192/162/152 - a ~14x reduction. This could speed up k=7 (independent re-check) and make k=8
+feasible (~80 h / 14 ~ 6 h). Filtering costs O(na^2) per s (~6e6 ops) which is cheap compared
+with the saved memory traffic.
