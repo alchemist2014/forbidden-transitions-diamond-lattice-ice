@@ -5,7 +5,7 @@ d(A)=#{v: deg_A(v)=3}; q(A)=|A|−d(A); B(A)={v: deg_A(v)≥2}.
 
 Row decomposition (established earlier): R_y = {x: (x,y)∈A}, r_y=|R_y|,
 d_y = #{u: u∈R_y, u−1∈R_y, u∈R_{y−1}}, q_y = r_y−d_y, Σ_y q_y = q(A);
-(a) q_y ≥ r_y − r_{y−1}; (b) 0<r_y<n ⇒ q_y ≥ 1.
+(a) q_y ≥ r_y − r_{y−1}; (a0) q_y ≥ 0 (since d_y ≤ r_y); (b) 0<r_y<n ⇒ q_y ≥ 1.
 
 Column decomposition (dual): C_x = {y: (x,y)∈A}, c_x=|C_x|,
 D_x = #{v: (x,v)∈A, (x−1,v)∈A, (x,v−1)∈A}, q̃_x = c_x − D_x; Σ_x D_x = d(A), so Σ_x q̃_x = q(A).
@@ -32,8 +32,11 @@ A lies in the product of these two intervals, a translated cyclic 4×4 box. ∎
 
 Lemma S4 (connected reduction). Write A = ⊔ A_i into auxiliary-graph components. Right
 neighbourhoods of distinct components are disjoint, so d, B and q are additive and
-D(A;s,t) = Σ D(A_i;s,t). If D(A;s,t)>0 some component A_i has D(A_i;s,t)>0; then q(A_i)=4 by S1,
-and since A_i ⊆ A it also has an empty row (≤4 rows occupied), so S3 applies to A_i. ∎
+D(A;s,t) = Σ D(A_i;s,t). If D(A;s,t)>0 some component A_i has D(A_i;s,t)>0; then q(A_i)=4 by S1.
+Non-circular: A_i ⊆ A and A has at most 4 occupied columns (from S3's first part), so A_i cannot
+contain a full row (a full row would need all n columns, n>=5 > 4); hence every occupied row of A_i
+is partial and contributes >=1 to q(A_i), giving at most 4 occupied rows, so some row of Z_n is
+empty for A_i, and S3 applies to A_i. ∎
 
 Proof of S4 additivity: right vertex v has its three left neighbours mutually adjacent (they share
 v), so they lie in one component; hence deg_A(v) = deg_{A_i}(v) for the component containing its
