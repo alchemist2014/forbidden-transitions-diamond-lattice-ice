@@ -21,3 +21,6 @@ Max-flow check at n=5: 40/40 random samples from the 6x6 shapes are infeasible.
 Values of N*C(N-7,6)+15N*C(N-6,6): n=5: 10,638,600; n=6: 337,739,220; n=7: 4,737,937,204.
 
 Asymptotics: N*C(N-7,6) + 15N*C(N-6,6) ~ 16N^7/720 = N^7/45 (1+o(1)), N = n^2.
+
+Max-flow check: 30/30 sampled pairs from the five-point-certificate k=6 family
+(s = S_b+v plus one extra point, t a 6-subset of comp(A_b+v), D = 5-0-4 = 1 > 0) are infeasible.
