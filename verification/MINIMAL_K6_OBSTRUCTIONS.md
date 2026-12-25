@@ -13,3 +13,10 @@ Each has a=6, d=1, q=5, b=6. The three B-sets are pairwise non-translate; each h
 Consequence: for k=6, s=B(X)+v, t any 6-subset of comp(X+v) gives D = 6-0-5 = 1 > 0, so
    Z(n,6) >= N*C(N-7,6) + 3N*C(N-6,6)   (families with distinct s-sets: A7's B plus the 3 new).
 (Values: n=5: 464,100 + 3*25*C(19,6) = 464,100 + 2,034,900 = 2,499,000; n=6: 17,100,720 + 3*36*C(30,6).)
+
+## Update: the 3 classes are box-limited
+
+Enumerating all 6-subsets of a 6x6 box with d=1, b=6 (q=5) gives 21 translation classes, so the
+3 classes found in the 4x4 box are not exhaustive for k=6. The k=6 minimal-obstruction
+classification needs the same universal-localization argument as k=5 (which used q=4 < n); for
+q=5 the inequality q<n fails at n=5, so the localization question is open.
