@@ -69,3 +69,9 @@ Chunked dominance-reduced computation (k8_dom2, chunks of 50,000 over the 1,081,
 5 chunks on the laptop (0..250000) + 17 chunks on a rented Vast.ai 96-core box (250000..1081575).
 Coverage 0..1100000 with no gaps/overlaps. Total = 56,878,001,090.
 Check: Monte Carlo 20,000 random pairs gives 0.0481 violated vs exact 0.0486 (1 se).
+
+## Z(5,9) exact
+41 chunks of 50,000 s each (k9_dom3, kept-list dominance filter; 5 Vast instances in parallel:
+0..750000 one instance, 750000..1100000, 1100000..1450000, 1450000..1800000, 1800000..2042975).
+Coverage 0..2050000 (all 2,042,975 9-subsets), no gaps/overlaps. Total = 303,651,970,900.
+Check: MC 5,000 random pairs 0.0742 vs exact 0.0728 (within 1 se).
