@@ -1,0 +1,31 @@
+nk=3268760 reps=130760
+weight_sum=3268760 (nk=3268760)
+nA=10141455
+phase1 done hitcap=0 maxnu=2754
+chunkreps 0..5000 sum 72186502970
+nk=3268760 reps=130760
+weight_sum=3268760 (nk=3268760)
+nA=10141455
+phase1 done hitcap=0 maxnu=2754
+chunkreps 5000..10000 sum 57426568275
+nk=3268760 reps=130760
+weight_sum=3268760 (nk=3268760)
+nA=10141455
+phase1 done hitcap=0 maxnu=2925
+chunkreps 10000..15000 sum 44920186225
+nk=3268760 reps=130760
+weight_sum=3268760 (nk=3268760)
+nA=10141455
+phase1 done hitcap=0 maxnu=3045
+chunkreps 15000..20000 sum 40352586400
+nk=3268760 reps=130760
+weight_sum=3268760 (nk=3268760)
+nA=10141455
+phase1 done hitcap=0 maxnu=3024
+chunkreps 20000..25000 sum 44608135175
+nk=3268760 reps=130760
+weight_sum=3268760 (nk=3268760)
+nA=10141455
+phase1 done hitcap=0 maxnu=3043
+chunkreps 25000..30000 sum 30366369550
+DONE

@@ -86,3 +86,9 @@ representatives (k8_orb.c: 43,263 representatives, cap 4000, hitcap 0) gives
 ## Z(5,9) confirmed by translation-orbit recomputation
 k9_orb.c: 81,719 orbit representatives (2,042,975/25), cap 4000, hitcap 0, maxnu 1389.
 reps_sum = 12,146,078,836; Z(5,9) = 25 * reps_sum = 303,651,970,900 (matches the published value).
+
+## Z(5,10) confirmed by translation-orbit (weighted) recomputation
+k10_orb.c: 130,760 orbit representatives with weights (25 generic, 5 for the 60 two-coset unions;
+weight sum 3,268,760 = nk). Cap 4000, hitcap 0 (maxnu observed 3045).
+Weighted sum over the full representative range = 1,007,526,957,985, exactly matching the
+chunked k10_dom3 value. (Coverage fixed by 4 short 1152-rep re-runs at the boundaries.)
