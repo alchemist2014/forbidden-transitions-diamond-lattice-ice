@@ -1,0 +1,37 @@
+nk=2042975 reps=81719
+nA=4495055
+phase1 done hitcap=0 maxnu=1389
+chunkreps 0..10000 sum 2409059073
+nk=2042975 reps=81719
+nA=4495055
+phase1 done hitcap=0 maxnu=1539
+chunkreps 10000..20000 sum 1446598380
+nk=2042975 reps=81719
+nA=4495055
+phase1 done hitcap=0 maxnu=1542
+chunkreps 20000..30000 sum 1453315734
+nk=2042975 reps=81719
+nA=4495055
+phase1 done hitcap=0 maxnu=1557
+chunkreps 30000..40000 sum 1923800515
+nk=2042975 reps=81719
+nA=4495055
+phase1 done hitcap=0 maxnu=1557
+chunkreps 40000..50000 sum 1605537840
+nk=2042975 reps=81719
+nA=4495055
+phase1 done hitcap=0 maxnu=1634
+chunkreps 50000..60000 sum 1253768072
+nk=2042975 reps=81719
+nA=4495055
+phase1 done hitcap=0 maxnu=1634
+chunkreps 60000..70000 sum 835037004
+nk=2042975 reps=81719
+nA=4495055
+phase1 done hitcap=0 maxnu=1634
+chunkreps 70000..80000 sum 1061309429
+nk=2042975 reps=81719
+nA=4495055
+phase1 done hitcap=0 maxnu=1634
+chunkreps 80000..81719 sum 157652789
+DONE

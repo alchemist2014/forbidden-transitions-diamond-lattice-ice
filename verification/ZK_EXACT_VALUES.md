@@ -82,3 +82,7 @@ The earlier value was undercounted by 43,788,910 because k8_dom2.c truncated the
 representatives (k8_orb.c: 43,263 representatives, cap 4000, hitcap 0) gives
 25 * 2,276,871,600 = 56,921,790,000, divisible by 25 as required by the translation lemma
 (DIVISIBILITY_LEMMA.md). See AUDIT_MOD25.md.
+
+## Z(5,9) confirmed by translation-orbit recomputation
+k9_orb.c: 81,719 orbit representatives (2,042,975/25), cap 4000, hitcap 0, maxnu 1389.
+reps_sum = 12,146,078,836; Z(5,9) = 25 * reps_sum = 303,651,970,900 (matches the published value).
