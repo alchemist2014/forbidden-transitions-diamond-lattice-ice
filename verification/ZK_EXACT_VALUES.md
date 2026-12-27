@@ -75,3 +75,10 @@ Check: Monte Carlo 20,000 random pairs gives 0.0481 violated vs exact 0.0486 (1 
 0..750000 one instance, 750000..1100000, 1100000..1450000, 1450000..1800000, 1800000..2042975).
 Coverage 0..2050000 (all 2,042,975 9-subsets), no gaps/overlaps. Total = 303,651,970,900.
 Check: MC 5,000 random pairs 0.0742 vs exact 0.0728 (within 1 se).
+
+## CORRECTION: Z(5,8) = 56,921,790,000 (not 56,878,001,090)
+The earlier value was undercounted by 43,788,910 because k8_dom2.c truncated the undominated
+(A,j) list at 600 entries per s (measured max 722). Independent recomputation by translation-orbit
+representatives (k8_orb.c: 43,263 representatives, cap 4000, hitcap 0) gives
+25 * 2,276,871,600 = 56,921,790,000, divisible by 25 as required by the translation lemma
+(DIVISIBILITY_LEMMA.md). See AUDIT_MOD25.md.
