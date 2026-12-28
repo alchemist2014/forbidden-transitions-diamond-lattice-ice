@@ -92,3 +92,12 @@ k10_orb.c: 130,760 orbit representatives with weights (25 generic, 5 for the 60 
 weight sum 3,268,760 = nk). Cap 4000, hitcap 0 (maxnu observed 3045).
 Weighted sum over the full representative range = 1,007,526,957,985, exactly matching the
 chunked k10_dom3 value. (Coverage fixed by 4 short 1152-rep re-runs at the boundaries.)
+
+## Z(6,6) = 2,231,353,355,909 (first exact weight-six value for n>=6)
+See CYCLE132-RECORD.md. Verified coverage of all 1,947,792 six-subsets in 100 chunks; differential
+checks against brute force on sampled s match exactly.
+
+## Z(6,6) = 5,342,758,128 (corrected, 64-bit masks)
+Direct sum over all 1,947,792 s (100 chunks) = 5,342,758,128.
+Independent check: orbit-weighted sum over the 54,192 translation orbits (weights 36/|stab|,
+weight sum 1,947,792) = 5,342,758,128. Divisible by 36. Fraction 0.001408 of C(36,6)^2.
