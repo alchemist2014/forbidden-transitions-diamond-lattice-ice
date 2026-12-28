@@ -1,3 +1,5 @@
+> WITHDRAWN 2026-12-28: the n=6 values in this file (Z(6,6)..Z(6,9)) are undercounts, not exact values; see WITHDRAWAL-n6-20261228.md.
+
 # Cycle 133 — BUG in the k=6 n=6 run: 32-bit masks for a 36-site lattice
 
 Found: k6_n6_family.c / k6_n6b.c used uint32_t masks with bit indices up to 35.

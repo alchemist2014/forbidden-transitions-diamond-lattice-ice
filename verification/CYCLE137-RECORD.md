@@ -1,3 +1,5 @@
+> WITHDRAWN 2026-12-28: the n=6 values in this file (Z(6,6)..Z(6,9)) are undercounts, not exact values; see WITHDRAWAL-n6-20261228.md.
+
 # Cycle 137 record — Z(6,9)
 
 Z(6,9) = 208,920,271,425,660  (divisible by 36; fraction 0.02357 of C(36,9)^2 = 8.863e15)

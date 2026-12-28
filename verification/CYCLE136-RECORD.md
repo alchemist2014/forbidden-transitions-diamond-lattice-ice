@@ -1,3 +1,5 @@
+> WITHDRAWN 2026-12-28: the n=6 values in this file (Z(6,6)..Z(6,9)) are undercounts, not exact values; see WITHDRAWAL-n6-20261228.md.
+
 # Cycle 136 record — Z(6,8)
 
 Z(6,8) = 11,117,843,800,740  (fraction 0.01214 of C(36,8)^2 = 9.157e14; divisible by 18)

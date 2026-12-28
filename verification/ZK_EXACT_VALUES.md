@@ -1,3 +1,5 @@
+> WITHDRAWN 2026-12-28: the n=6 values in this file (Z(6,6)..Z(6,9)) are undercounts, not exact values; see WITHDRAWAL-n6-20261228.md.
+
 # Exact Z(n,k) values from the bitset enumerator (zk_exact.c)
 
 Method: for every qualifying A (Dmax(A,k)>0), bitset {t : |t cap A| <= j}; for each s take the
