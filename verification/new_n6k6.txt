@@ -1,0 +1,12 @@
+n=6 K=6 reps=9243 weight_sum=1947792 expect=1947792 OK
+chunk 0..1000 total 3956903568 sec 0.9
+chunk 1000..2000 total 2497991004 sec 0.9
+chunk 2000..3000 total 655269264 sec 0.9
+chunk 3000..4000 total 596269404 sec 0.9
+chunk 4000..5000 total 745063956 sec 0.9
+chunk 5000..6000 total 509412240 sec 1.0
+chunk 6000..7000 total 662463540 sec 1.0
+chunk 7000..8000 total 515400372 sec 0.9
+chunk 8000..9000 total 424843848 sec 0.9
+chunk 9000..9243 total 82825740 sec 0.2
+GRAND 10646442936 over 0..9243

@@ -13,7 +13,7 @@ Fix: uint64_t masks everywhere (k6_n6_family64.c -> k6_n6_family64.txt, k6_n6b64
   chunk 0..20000: 431,032,758 (hitcap 0, maxnu 4)
   k6_diff64: idx 64 -> na 140, nu 1, brute force 736,281 = C(31,6) (5-point shape, t disjoint)
 The previously reported Z(6,6) = 2,231,353,355,909 is INVALID (32-bit bug). Re-running with the
-64-bit code on 5 Vast instances.
+64-bit code on 5 rented servers.
 
 ## Corrected result (64-bit code)
 Z(6,6) = 5,342,758,128   (= 36 * 148,409,948; fraction 0.001408 of C(36,6)^2)

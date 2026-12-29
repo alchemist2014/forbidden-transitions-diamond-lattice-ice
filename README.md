@@ -19,9 +19,12 @@ classification of its weight sectors.
   T_3 has 512 states, 48,566 nonzeros; the 54 missing same-weight transitions are listed in data/.
 - Quantitative: Z(n,5) >= 6*C(n^2-10,5) for n>=5; Z(4,5) >= 756.
 
+- Exact counts of forbidden pairs: n=5 for k=5 to 10, n=6 for k=6 to 9 and Z(7,6), listed in
+  `verification/EXACT_TABLE.md`. To rerun or extend them see `REPLICATE.md`.
+
 ## Contents
 
-- `paper/main.tex`, `paper/main.pdf` (draft; 3 pages), `paper/references.bib`
+- `paper/main.tex`, `paper/main.pdf` (5 pages), `paper/references.bib`
 - `src/`: ice_enum.py (brute force n=1,2), ice_transfer.py (layer transfer n=1,2),
   ice_n3.py (n=3 transfer matrix and trace), f_sector.c (subset enumeration)
 - `data/`: SECTOR_VALIDATION.json, MISSING_54_ENTRIES.csv, GENERAL_SECTOR_TESTS.csv,
@@ -41,7 +44,7 @@ trace (21,031,880,148) and the 54 missing transitions. Requires Python 3 with nu
 
 The mathematics, proofs and computations were produced in an AI-assisted research campaign
 (Hermes Agent with DeepSeek V4.1 Flash 1214, with independent adversarial reviews also by the
-model) under the direction of Jamar Johnson. All claims were cross-checked by independent
+model; the version 17 counting program zcount3.c and its checks were written with Claude, Anthropic) under the direction of Jamar Johnson. All claims were cross-checked by independent
 computations where possible. Independent human review is pending.
 
 ## Citation

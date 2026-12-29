@@ -7,7 +7,7 @@
 \theoremstyle{definition}
 \newtheorem{definition}{Definition}
 \title{Forbidden Transitions and Complete-Support Sectors in Periodic Diamond-Lattice Ice Transfer Matrices}
-\author{Jamar Johnson\thanks{Independent Researcher. ORCID 0009-0006-2122-6991. Work carried out with AI assistance (Hermes Agent with DeepSeek V4.1 Flash 1214); all computations and proofs were machine-checked where stated.}}
+\author{Jamar Johnson\thanks{Independent Researcher. ORCID 0009-0006-2122-6991. Work carried out with AI assistance (Hermes Agent with DeepSeek V4.1 Flash 1214; the counting program and checks of Section~\ref{sec:matroid} were written with Claude, Anthropic); all computations and proofs were machine-checked where stated.}}
 \date{Draft, December 2026}
 \begin{document}
 \maketitle
@@ -17,8 +17,9 @@ diamond-lattice torus with $n^3$ cells. We show that $T_n$ is block diagonal wit
 weight (flux conservation), give an integral bipartite flow characterisation of the support of $T_n$
 and a cut-deficit criterion for forbidden transitions. We determine the exact set of forbidden
 transitions for $n=3$ (54 pairs, characterised by a majority-complement rule), prove that for
-$n\ge 4$ the weight-$k$ block has complete support iff $\min(k,n^2-k)\le 4$, and record the exact
-small-torus counts $6, 2970, 21031880148$ for $n=1,2,3$.
+$n\ge 4$ the weight-$k$ block has complete support iff $\min(k,n^2-k)\le 4$, record the exact
+small-torus counts $6, 2970, 21031880148$ for $n=1,2,3$, and give a matroid structure on the
+feasible states that yields exact counts at $n=6$ and $n=7$.
 \end{abstract}
 \section{Introduction}
 Ice-rule configurations on the diamond lattice are the Eulerian orientations of its 4-regular
@@ -154,15 +155,74 @@ weight seven gives $Z(5,7)=6{,}034{,}849{,}325$, at weight eight $Z(5,8)=56{,}92
 version; $25\mid Z(5,8)$ by the translation lemma), and at weight nine $Z(5,9)=303{,}651{,}970{,}900$;
 at weight ten $Z(5,10)=1{,}007{,}526{,}957{,}985$. A translation-divisibility check: for prime $p$
 and $p\nmid k$ every pair orbit under simultaneous translation has size $p^2$, so $p^2\mid Z(p,k)$.
-For $n=6$ the four values previously reported here are withdrawn: $Z(6,6)=5{,}342{,}758{,}128$,
-$Z(6,7)=344{,}222{,}858{,}304$, $Z(6,8)=11{,}117{,}843{,}800{,}740$ and
-$Z(6,9)=208{,}920{,}271{,}425{,}660$ are undercounts, not exact values. The code counted only
-pairs with a direct $5\times5$-box certificate for $(s,t)$ and omitted pairs certified only
-through the reversal $(I(t),I(s))$. For $k=7,8,9$ the $5\times5$-box localization is also not
-proved, and sampled tests show that direct plus reversed box certificates still miss pairs. The
-gap was found by an independent max-flow feasibility test built from the row and column
-constraints. No replacement values are given in this version. The $n=5$ values and the weight-five
-formula do not use this code.
+For $n=6$ the four values previously reported (versions 14 and 15) are withdrawn as undercounts:
+$Z(6,6)=5{,}342{,}758{,}128$, $Z(6,7)=344{,}222{,}858{,}304$, $Z(6,8)=11{,}117{,}843{,}800{,}740$
+and $Z(6,9)=208{,}920{,}271{,}425{,}660$. The code counted only pairs with a direct $5\times5$-box
+certificate for $(s,t)$ and omitted pairs certified only through the reversal $(I(t),I(s))$; for
+$k=7,8,9$ the $5\times5$-box localization is also not proved. Exact values that replace them, and the new value $Z(7,6)$, are given in
+Section~\ref{sec:matroid}.
+The $n=5$ values and the weight-five formula do not use the withdrawn code.
+
+\section{Exact counts at $n=6$ and $n=7$ by a flow method}\label{sec:matroid}
+
+Fix $s$ with $|s|=k$ and write $N=n^2$, $r(u)=2-t(u)$, $c(v)=2-s(v)$.
+
+\begin{theorem}[matroid structure]\label{thm:matroid}
+For every $n$, $k$ and every $s$ with $|s|=k$, the set
+$B_s=\{t\subseteq\mathbb Z_n^2:\ |t|=k,\ T_n(s,t)\neq0\}$ is either empty or the set of bases of a
+matroid on $\mathbb Z_n^2$.
+\end{theorem}
+
+\begin{proof}
+By the cut criterion $t$ is feasible iff $|t\cap A|\ge g(A)$ for all $A\subseteq\mathbb Z_n^2$,
+where $g(A)=2|A|-\sum_v\min(c(v),\deg_A(v))$. The map $A\mapsto\deg_A(v)$ is modular and
+$x\mapsto\min(c(v),x)$ is concave, so $\sum_v\min(c(v),\deg_A(v))$ is submodular and $g$ is
+supermodular, with $g(\emptyset)=0$ and $g(\mathbb Z_n^2)=k$. Hence
+$P=\{x\in\mathbb R^N:\ x(A)\ge g(A)\ \forall A,\ x(\mathbb Z_n^2)=k\}$ is the base polyhedron of
+the integral supermodular function $g$ (equivalently of the submodular function
+$f(S)=k-g(\mathbb Z_n^2\setminus S)$), and its $0/1$ points are exactly $B_s$. The integer points
+of the base polyhedron of an integral submodular function form an M-convex set, and for $0/1$
+vectors M-convexity is the basis exchange axiom; so $B_s$ is a matroid base family whenever it is
+nonempty. The base polyhedron can be nonempty without containing a $0/1$ point, in which case
+$B_s$ is empty. These are standard facts about flows and supermodular functions.
+\end{proof}
+
+\paragraph{Algorithm.} The count $Z(n,k)=\sum_s(\binom{N}{k}-|B_s|)$ is computed by
+\texttt{zcount3.c}. For fixed $s$ a flow saturating every column with row usage at most $2$ is
+built; the deficits $d(u)=2-f(u)$ sum to $k$. The difference of two column-saturating flows is a
+circulation in the residual digraph (arcs $u\to v$ for an unused edge, $v\to u$ for a used edge), and
+$t$ is feasible iff some column-saturating flow has $d$ equal to the indicator of $t$. A depth-first
+search runs over $t$ in increasing order and keeps a column-saturating flow with $d\ge1$ on the chosen
+prefix $Q$; one unit of deficit at each element of $Q$ is fixed and the remaining units are movable
+(a vertex may carry deficit $2$, so the flow point need not be a $0/1$ vector). To add $p$, a movable
+unit already at $p$ is fixed there, or a movable unit is shifted to $p$ along an alternating path. If
+$p$ is not reachable from any movable unit, then no column-saturating flow has $d\ge1$ on
+$Q\cup\{p\}$, so no feasible $t$ contains $Q\cup\{p\}$ and all completions are counted as forbidden.
+When one movable unit is left, $Q\cup\{p\}$ with $p\notin Q$ is feasible iff $p$ is reachable from
+that unit, because all $k$ units then sit on $k$ distinct vertices. Every $t$ is therefore decided
+exactly once. The count does not use Theorem~\ref{thm:matroid}.
+
+\paragraph{Symmetry reduction.} The layer graph is preserved by the $6n^2$ affine maps generated by
+translations and the six permutations of $\{0,e_1,e_2\}$; each map was verified in code to preserve
+the layer graph, and the orbit weights sum to $\binom{N}{k}$.
+
+\paragraph{Checks.} The method reproduces $n=3$ ($27$, $27$), the values $Z(5,k)$ for
+$5\le k\le10$, and weight $5$ at $n=6$ equals the formula ($62{,}325{,}828$). The corrected certificate
+code (box plus reversal), at $k=6$, agrees on $24{,}000$ states at $n=6$ and $3{,}000$ orbit
+representatives at $n=7$. Direct max flow over every $t$ (\texttt{flow3.c}) agrees on $6$ states at
+$k=7$, $3$ at $k=8$ and $1$ at $k=9$.
+
+\paragraph{Computing.} The five counts below were run on rented servers with 64-core AMD EPYC processors: one
+(7B12) for the first four, and four (two 7B12, one 7702, one 7742) for $Z(6,9)$, whose index range was split
+between them and checked for gaps.
+
+\paragraph{Values.}
+\[
+Z(6,6)=10{,}646{,}442{,}936,\qquad Z(7,6)=204{,}773{,}558{,}829,\qquad Z(6,7)=766{,}686{,}242{,}412,
+\]
+\[
+Z(6,8)=25{,}292{,}460{,}967{,}686,\qquad Z(6,9)=465{,}939{,}683{,}762{,}904.
+\]
 
 \section*{References}
 [1] E. H. Lieb, Residual entropy of square ice, Phys. Rev. 162 (1967) 162.
