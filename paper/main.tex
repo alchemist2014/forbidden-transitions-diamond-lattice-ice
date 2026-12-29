@@ -7,25 +7,54 @@
 \theoremstyle{definition}
 \newtheorem{definition}{Definition}
 \title{Forbidden Transitions and Complete-Support Sectors in Periodic Diamond-Lattice Ice Transfer Matrices}
-\author{Jamar Johnson\thanks{Independent Researcher. ORCID 0009-0006-2122-6991. Work carried out with AI assistance (Hermes Agent with DeepSeek V4.1 Flash 1214; the counting program and checks of Section~\ref{sec:matroid} were written with Claude, Anthropic); all computations and proofs were machine-checked where stated.}}
+\author{Jamar Johnson\thanks{Independent Researcher. ORCID 0009-0006-2122-6991. AI-use disclosure: the mathematics, proofs and computations were produced with AI assistance (Hermes Agent with DeepSeek V4.1 Flash 1214); the counting program \texttt{zcount3.c} and the checks of Section~\ref{sec:matroid} were written with Claude, Anthropic, and so was the recount program \texttt{recount.c}; all computations and proofs were machine-checked where stated.}}
 \date{Draft, December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
 We study the layer transfer matrix $T_n$ for Eulerian orientations (ice-rule configurations) of the
-diamond-lattice torus with $n^3$ cells. We show that $T_n$ is block diagonal with respect to Hamming
-weight (flux conservation), give an integral bipartite flow characterisation of the support of $T_n$
-and a cut-deficit criterion for forbidden transitions. We determine the exact set of forbidden
-transitions for $n=3$ (54 pairs, characterised by a majority-complement rule), prove that for
-$n\ge 4$ the weight-$k$ block has complete support iff $\min(k,n^2-k)\le 4$, record the exact
-small-torus counts $6, 2970, 21031880148$ for $n=1,2,3$, and give a matroid structure on the
-feasible states that yields exact counts at $n=6$ and $n=7$.
+diamond-lattice torus with $n^3$ cells. This is the hexagonal-monolayer transfer matrix of cubic
+ice: it is constructed in \cite{li2024}, where it is shown to be block diagonal with respect to the
+number of up arrows (Eq.~(13) there), and the same operator is used in \cite{chenran}. For $T_n$ we
+give an integral bipartite flow characterisation of the support (Gale's feasibility theorem
+\cite{gale}, or max-flow/min-cut, applied to the layer graph) and a cut-deficit criterion for
+forbidden transitions. In the sources searched we did not find the exact set of forbidden
+transitions for $n=3$ (54 pairs, characterised by a majority-complement rule), the result that for
+$n\ge 4$ the weight-$k$ block has complete support if and only if $\min(k,n^2-k)\le 4$, the exact
+small-torus counts $6, 2970, 21031880148$ for $n=1,2,3$, or the weight-five formula. The matroid
+structure of the feasible states is a corollary of standard results on submodular functions
+\cite[Theorem~4.15]{murota}, \cite[Theorem~39.6]{schrijver}; it yields exact counts at $n=6$ and
+$n=7$. An independent recount that decides every pair by a bipartite $b$-matching confirms the
+totals for $Z(5,5)$, $Z(5,6)$, $Z(5,7)$, $Z(6,6)$, $Z(6,7)$ and $Z(7,6)$.
 \end{abstract}
 \section{Introduction}
 Ice-rule configurations on the diamond lattice are the Eulerian orientations of its 4-regular
 graph; the layer transfer matrix organises them by the orientation of a layer of crossing edges.
-We describe the support and the multiplicity structure of this transfer matrix, its conserved
-sectors and the exact obstruction to feasibility.
+The residual entropy of three-dimensional ice is not known in closed form \cite{li2024}. Pauling's
+estimate \cite{pauling} was followed by series expansions \cite{dimarzio,nagle1966,nagle1974};
+exact evaluations exist in two dimensions \cite{lieb,baxter1970,baxter} and on special graphs
+\cite{gangloff}. Numerical estimates for hexagonal ice (Ih) and cubic ice (Ic) are in
+\cite{berg2007,kolafa,herrero,vanderstraeten,ferreyra,xu2026}, exact results for the hexagonal
+monolayer in \cite{li2023}, rigorous bounds for cubic ice on the diamond lattice in
+\cite{srimani,chenran,mcbee,boruszewski} and for the cubic and hypercubic ice models in
+\cite{hernandez}; counting results for Eulerian orientations of regular graphs are in
+\cite{isaev,hasheminezhad}.
+
+The layer transfer matrix used here is the hexagonal-monolayer transfer matrix of cubic ice: it is
+constructed in \cite{li2024}, where it is shown to be block diagonal by the number of up arrows
+(Eq.~(13)), and the same operator is used in \cite{chenran} and \cite{xu2026} (their $M$ and
+$MM^{\mathsf T}$). In two dimensions the block structure is Baxter's line-conservation
+\cite[Sec.~8.3]{baxter}. We describe the support and the multiplicity structure of this transfer
+matrix, its conserved sectors and the exact obstruction to feasibility.
+
+\paragraph{Prior work and what we did not find.}
+The cut criterion of Section~\ref{sec:cut} is Gale's feasibility theorem \cite{gale}, equivalently
+max-flow/min-cut, applied to the layer network. The matroid statement of
+Section~\ref{sec:matroid} is a corollary of \cite[Theorem~4.15]{murota} and
+\cite[Theorem~39.6]{schrijver}; see also \cite[Sec.~2]{frankmurota}. In the sources searched
+(arXiv, Crossref, OpenAlex, zbMATH Open, OEIS; December 2026) we did not find the complete-support
+threshold of Section~\ref{sec:sector}, the classification at $n=3$, the exact counts $Z(n,k)$, or
+the weight-five formula of Section~\ref{sec:weight5}.
 \section{Definitions}
 $D_n$ has vertex set $\mathbb Z_n^3\times\{A,B\}$ and, for each $x\in\mathbb Z_n^3$, the four edges
 $A(x)-B(x+e)$ for $e\in\{(0,0,0),(1,0,0),(0,1,0),(0,0,1)\}$. An Eulerian orientation gives every
@@ -34,54 +63,68 @@ vertex out-degree $2$. The layer transfer matrix $T_n$ acts on states $s\in\{0,1
 layer with incoming state $s$ and outgoing state $t$. The row constraint at a cell is
 $a+b+c=2-t$ and the column constraint is $a(x,y)+b(x-1,y)+c(x,y-1)=2-s(x,y)$ with binary $a,b,c$.
 \section{Conserved flux}
-Summing both families of constraints over the layer gives $\sum s=\sum t$ (Lemma 1), so $T_n$ is
-block diagonal in Hamming weight; the number of same-weight pairs is $\sum_k\binom{n^2}{k}^2=\binom{2n^2}{n^2}$.
-Complementing all internal variables maps a feasibility problem for $(s,t)$ to one for
-$(1-s,1-t)$, whence $T_n(s,t)=T_n(1-s,1-t)$.
-\section{Cut criterion and deficit}
+Summing both families of constraints over the layer gives the following.
+\begin{lemma}\label{lem:flux}
+If $T_n(s,t)\neq0$ then $\sum_x s(x)=\sum_x t(x)$.
+\end{lemma}
+The block form of $T_n$ that follows is Eq.~(13) of \cite{li2024}; the same conservation law is
+used in \cite{chenran}, and in two dimensions it is Baxter's line-conservation
+\cite[Sec.~8.3]{baxter}. Hence $T_n$ is block diagonal in Hamming weight; the number of same-weight
+pairs is $\sum_k\binom{n^2}{k}^2=\binom{2n^2}{n^2}$. Complementing all internal variables maps a
+feasibility problem for $(s,t)$ to one for $(1-s,1-t)$, whence $T_n(s,t)=T_n(1-s,1-t)$.
+\section{Cut criterion and deficit}\label{sec:cut}
 \begin{theorem}
 A pair $(s,t)$ of equal weight admits a layer filling iff for every $A\subseteq L$
 \[
 \sum_{u\in A}(2-t(u))\;\le\;\sum_{v\in N(A)}\min\bigl(2-s(v),\,\deg_A(v)\bigr).
 \]
 \end{theorem}
-Writing $a=|A|$, $b=|B(A)|$ ($\deg_A\ge2$), $c=|C(A)|$ ($\deg_A=1$), $d=\#\{v:\deg_A(v)=3\}$, the
+The theorem is Gale's feasibility theorem \cite{gale} applied to the layer network; the flow
+certificate lemma of Section~\ref{sec:flow} gives the cut calculation. Writing $a=|A|$,
+$b=|B(A)|$ ($\deg_A\ge2$), $c=|C(A)|$ ($\deg_A=1$), $d=\#\{v:\deg_A(v)=3\}$, the
 deficit is $D(A;s,t)=2a-2b-c-|\mathrm{supp}(t)\cap A|+|\mathrm{supp}(s)\cap B(A)|$, and using
 $3a=c+2b+d$ we obtain $D=2a-2b-c=q(A)$-type simplification: $D_{\max}(A,k)=\min(k,b)-\max(0,k+a-N)-q(A)$
 with $q(A)=a-d$. Consequently forbidden transitions exist at weight $k$ iff there is $A$ with
 $\min(b(A),N-a)>q(A)$ and $k\ge q(A)+1$; the smallest forbidden weight is
 $f(n)=1+\min\{q(A):\min(b(A),N-|A|)>q(A)\}$.
-\section{Small cases and the general sector theorem}
+\section{Small cases and the general sector theorem}\label{sec:sector}
 For $n=2$ there are no forbidden transitions. For $n=3$ there are exactly 54 (27 at weight 4 and 27
 at weight 5); they are exactly the equal-weight pairs $s=M(t)$ with
 $M(t)(x,y)=1$ iff $t(x,y)+t(x-1,y)+t(x,y-1)\le1$; they form six translation orbits of size 9 and
-are exchanged by complement; the two classes have $(a,b,c,k)=(5,4,5,4)$ and $(4,5,2,5)$.
-\begin{theorem}
+are exchanged by complement; the two classes have $(a,b,c,k)=(5,4,5,4)$ and $(4,5,2,5)$. We did
+not find this classification in the sources searched.
+\begin{theorem}\label{thm:complete}
 For every $n\ge4$ and $0\le k\le n^2$, the weight-$k$ block of $T_n$ has complete support iff
 $\min(k,n^2-k)\le4$. Consequently exactly ten sectors are completely supported and $n^2-9$ sectors
 contain forbidden transitions.
 \end{theorem}
-The proof combines the row-decomposition lower bound (for $q(A)\le3$ one has
-$\min(b,N-a)\le q$ when $n\ge4$) with an explicit triangular obstruction $A_n=\{(x,y):0\le y\le3,\ -y\le x\le0\}$
-($a=10,d=6,q=4$, $b=6$ for $n\ge5$ and $b=9$ for $n=4$) giving $D_{\max}(A_n,k)>0$ for
-$5\le k\le n^2-9$, together with complement symmetry.
+We did not find this threshold in the sources searched. The proof combines the row-decomposition
+lower bound (for $q(A)\le3$ one has $\min(b,N-a)\le q$ when $n\ge4$) with an explicit triangular
+obstruction $A_n=\{(x,y):0\le y\le3,\ -y\le x\le0\}$ ($a=10,d=6,q=4$, $b=6$ for $n\ge5$ and $b=9$
+for $n=4$) giving $D_{\max}(A_n,k)>0$ for $5\le k\le n^2-9$, together with complement symmetry.
 \section{Exact enumeration}
 $|E_1|=6$, $|E_2|=2970$ (two independent computations: brute force over $6^8$ choices and the
 layer transfer matrix), and $\operatorname{tr}(T_3^3)=21{,}031{,}880{,}148$ (512-state transfer matrix;
-sector traces palindromic). The values are not found in OEIS (query of 2026-12-24).
+sector traces palindromic). The values are not found in OEIS (queries of 2026-12-24 and
+2026-12-28), and we did not find them in the literature searched. The number $2970$ also equals the
+fourth term of OEIS A054759 (Eulerian orientations of the $n\times n$ square-lattice torus with
+wrap-around: $4,18,148,2970,\ldots$), a coincidence.
 \section{Computational verification}
 All statements above were subsequently checked by exhaustive enumeration at $n=3,4$ and by
 row-dynamic programming at $n=6$; per-weight capacities at $n=4$ are $k=5:1028$, $6:7572$,
 $7:18300$, $8:23372$, $9:18300$, $10:7572$, $11:1028$ (total 77{,}172 positive subset-weight pairs;
 maximum deficit 4).
 \section{Further questions}
-Exact counts $Z(n,k)$ of forbidden pairs for $n\ge4$, the structure of the minimal obstruction at
-$k=5$, and the relation of the transfer-matrix support to finite-torus entropy bounds remain open.
+A closed formula for $Z(n,k)$, the structure of the minimal obstruction at $k=5$, and the relation
+of the transfer-matrix support to finite-torus entropy bounds remain open.
 \section{Reproducibility}
-Code and certificates in \texttt{diamond-package/}: \texttt{ice\_enum.py}, \texttt{ice\_transfer.py},
-\texttt{ice\_n3.py}, \texttt{f\_sector.c}, \texttt{SECTOR\_VALIDATION.json}, \texttt{MISSING\_54\_ENTRIES.csv}.
+Code and certificates are in the repository: \texttt{src/} (\texttt{ice\_enum.py},
+\texttt{ice\_transfer.py}, \texttt{ice\_n3.py}, \texttt{f\_sector.c}), \texttt{verification/}
+(\texttt{zcount3.c}, \texttt{flow3.c}, \texttt{EXACT\_TABLE.md}), \texttt{recount/}
+(\texttt{recount.c}, \texttt{r\_*.txt}), \texttt{data/} (\texttt{SECTOR\_VALIDATION.json},
+\texttt{MISSING\_54\_ENTRIES.csv}), and \texttt{REPLICATE.md} with the commands.
 
-\section{Flow certificate lemma}
+\section{Flow certificate lemma}\label{sec:flow}
 Let $r(u)=2-t(u)$, $c(v)=2-s(v)$ and $D=\sum r=\sum c$ (equal weight). In the bipartite network
 $s\to u$ of capacity $r(u)$, unit capacity on the layer edges and $v\to t$ capacity $c(v)$, a cut
 with source side $\{s\}\cup A\cup B$ has capacity $D-r(A)+e(A,R\setminus B)+c(B)$. Minimising over $B$
@@ -114,14 +157,15 @@ Z(n,5)\;\ge\;12n^2\binom{n^2-10}{5}-36n^4 \;=\; \frac{N^6}{10}(1+o(1))\quad(N=n^
 \]
 
 
-\section{The exact weight-five count}
+\section{The exact weight-five count}\label{sec:weight5}
 Combining the $4\times4$ localization with the exhaustive classification of the $129$ qualifying
 subsets of a $4\times4$ box (all with $q=4$; every weight-$5$ support translates to one of six
 shapes and its reduced certificate is contained in the box), one obtains, for $n\ge5$,
 \[
 Z(n,5)\;=\;6N\Bigl[\binom{N-5}{5}+\binom{N-7}{5}\Bigr]-36N^2+573N,\qquad N=n^2,
 \]
-with $Z(n,N-5)=Z(n,5)$. The coefficient $573$ is the number of forbidden relative displacements
+with $Z(n,N-5)=Z(n,5)$. We did not find this formula in the sources searched. The coefficient $573$
+is the number of forbidden relative displacements
 between the six certificate shapes; they lie in $dx\in[0,4]$, $dy\in[-6,-2]$, so reduction mod $n$
 is injective for $n\ge7$, and $n=5,6$ are checked directly. In particular
 $Z(n,5)\sim N^6/10$ and $Z(n,5)/\binom{N}{5}^2\sim 1440/N^4$.
@@ -167,7 +211,7 @@ The $n=5$ values and the weight-five formula do not use the withdrawn code.
 
 Fix $s$ with $|s|=k$ and write $N=n^2$, $r(u)=2-t(u)$, $c(v)=2-s(v)$.
 
-\begin{theorem}[matroid structure]\label{thm:matroid}
+\begin{theorem}[{matroid structure; a corollary of \cite[Theorem~4.15]{murota} and \cite[Theorem~39.6]{schrijver}}]\label{thm:matroid}
 For every $n$, $k$ and every $s$ with $|s|=k$, the set
 $B_s=\{t\subseteq\mathbb Z_n^2:\ |t|=k,\ T_n(s,t)\neq0\}$ is either empty or the set of bases of a
 matroid on $\mathbb Z_n^2$.
@@ -181,10 +225,12 @@ supermodular, with $g(\emptyset)=0$ and $g(\mathbb Z_n^2)=k$. Hence
 $P=\{x\in\mathbb R^N:\ x(A)\ge g(A)\ \forall A,\ x(\mathbb Z_n^2)=k\}$ is the base polyhedron of
 the integral supermodular function $g$ (equivalently of the submodular function
 $f(S)=k-g(\mathbb Z_n^2\setminus S)$), and its $0/1$ points are exactly $B_s$. The integer points
-of the base polyhedron of an integral submodular function form an M-convex set, and for $0/1$
-vectors M-convexity is the basis exchange axiom; so $B_s$ is a matroid base family whenever it is
-nonempty. The base polyhedron can be nonempty without containing a $0/1$ point, in which case
-$B_s$ is empty. These are standard facts about flows and supermodular functions.
+of the base polyhedron of an integral submodular function form an M-convex set
+\cite[Theorem~4.15]{murota}, and for $0/1$ vectors M-convexity is the basis exchange axiom
+\cite[Theorem~39.6]{schrijver}; see also \cite[Sec.~2]{frankmurota}. So $B_s$ is a matroid base
+family whenever it is nonempty. The base polyhedron can be nonempty without containing a $0/1$
+point, in which case $B_s$ is empty. These are standard facts about flows and supermodular
+functions.
 \end{proof}
 
 \paragraph{Algorithm.} The count $Z(n,k)=\sum_s(\binom{N}{k}-|B_s|)$ is computed by
@@ -212,9 +258,17 @@ code (box plus reversal), at $k=6$, agrees on $24{,}000$ states at $n=6$ and $3{
 representatives at $n=7$. Direct max flow over every $t$ (\texttt{flow3.c}) agrees on $6$ states at
 $k=7$, $3$ at $k=8$ and $1$ at $k=9$.
 
-\paragraph{Computing.} The five counts below were run on rented servers with 64-core AMD EPYC processors: one
-(7B12) for the first four, and four (two 7B12, one 7702, one 7742) for $Z(6,9)$, whose index range was split
-between them and checked for gaps.
+\paragraph{Recount.} A second program (\texttt{recount.c}, written with Claude, Anthropic) decides
+every pair $(s,t)$ separately by a bipartite $b$-matching: for fixed $s$ and $t$ it tests whether
+the layer graph has a subgraph with row degrees $2-t$ and column degrees $2-s$. It uses no matroid
+argument and shares no code with \texttt{zcount3.c}. The full totals agree for
+$Z(5,5)=3{,}602{,}625$, $Z(5,6)=296{,}516{,}825$, $Z(5,7)=6{,}034{,}849{,}325$,
+$Z(6,6)=10{,}646{,}442{,}936$, $Z(6,7)=766{,}686{,}242{,}412$ and
+$Z(7,6)=204{,}773{,}558{,}829$. The values $Z(6,8)$ and $Z(6,9)$ have not been recounted in full;
+they rest on \texttt{zcount3.c} and on the sample checks described above.
+
+\paragraph{Computing.} The counts below were run on rented 64-core AMD EPYC servers; the range for
+$Z(6,9)$ was split across four machines and checked for gaps. The recount ran on one machine.
 
 \paragraph{Values.}
 \[
@@ -224,10 +278,33 @@ Z(6,6)=10{,}646{,}442{,}936,\qquad Z(7,6)=204{,}773{,}558{,}829,\qquad Z(6,7)=76
 Z(6,8)=25{,}292{,}460{,}967{,}686,\qquad Z(6,9)=465{,}939{,}683{,}762{,}904.
 \]
 
-\section*{References}
-[1] E. H. Lieb, Residual entropy of square ice, Phys. Rev. 162 (1967) 162.
-[2] R. J. Baxter, Exactly Solved Models in Statistical Mechanics, Academic Press, 1982.
-[3] M. Isaev, B. D. McKay, R.-R. Zhang, arXiv:2409.04989.
-[4] Z. Chen, S. Ran, arXiv:2608.07613.
-[5] S. Srimani, J. Verstra\^ete, J. Yang, arXiv:2611.29726.
+\begin{thebibliography}{99}
+\bibitem{li2024} D.-Z. Li, Y.-J. Cen, X. Wang, X.-B. Yang, Residual entropy of ice: a study based on transfer matrices, Phys. Rev. B 110 (2024) 195414; arXiv:2404.13897.
+\bibitem{chenran} Z. Chen, S. Ran, Hexagonal stacking maximizes proton configurational entropy among ice-I polytypes, arXiv:2608.07613 (2026).
+\bibitem{gale} D. Gale, A theorem on flows in networks, Pacific J. Math. 7 (1957) 1073--1082.
+\bibitem{murota} K. Murota, Discrete Convex Analysis, SIAM, Philadelphia, 2003.
+\bibitem{schrijver} A. Schrijver, Combinatorial Optimization: Polyhedra and Efficiency, Springer, Berlin, 2003.
+\bibitem{frankmurota} A. Frank, K. Murota, Decreasing minimization on M-convex sets: background and structures, Math. Program. 195 (2022) 977--1025; arXiv:2007.09616.
+\bibitem{nagle1966} J. F. Nagle, Lattice statistics of hydrogen bonded crystals. I. The residual entropy of ice, J. Math. Phys. 7 (1966) 1484--1491.
+\bibitem{nagle1974} J. F. Nagle, Ferroelectric models, in: Phase Transitions and Critical Phenomena, Vol.~3 (C. Domb, M. S. Green, eds.), Academic Press, London, 1974.
+\bibitem{pauling} L. Pauling, The structure and entropy of ice and of other crystals with some randomness of atomic arrangement, J. Am. Chem. Soc. 57 (1935) 2680--2684.
+\bibitem{dimarzio} E. A. DiMarzio, F. H. Stillinger, Residual entropy of ice, J. Chem. Phys. 40 (1964) 1577--1581.
+\bibitem{lieb} E. H. Lieb, Residual entropy of square ice, Phys. Rev. 162 (1967) 162--172.
+\bibitem{baxter1970} R. J. Baxter, Colorings of a hexagonal lattice, J. Math. Phys. 11 (1970) 784--789.
+\bibitem{baxter} R. J. Baxter, Exactly Solved Models in Statistical Mechanics, Academic Press, London, 1982.
+\bibitem{gangloff} S. Gangloff, A complete proof that square ice entropy is $(3/2)\log_2(4/3)$, Ergodic Theory Dynam. Systems 43 (2023) 1847--1908.
+\bibitem{berg2007} B. A. Berg, C. Muguruma, Y. Okamoto, Residual entropy of ordinary ice from multicanonical simulations, Phys. Rev. B 75 (2007) 092202.
+\bibitem{kolafa} J. Kolafa, Residual entropy of ices and clathrates from Monte Carlo simulation, J. Chem. Phys. 140 (2014) 204507.
+\bibitem{herrero} C. P. Herrero, R. Ramirez, Configurational entropy of hydrogen-disordered ice polymorphs, J. Chem. Phys. 140 (2014) 234502.
+\bibitem{vanderstraeten} L. Vanderstraeten, B. Vanhecke, F. Verstraete, Residual entropies for three-dimensional frustrated spin systems with tensor networks, Phys. Rev. E 98 (2018) 042145.
+\bibitem{ferreyra} M. V. Ferreyra, S. A. Grigera, Boundary conditions and the residual entropy of ice systems, Phys. Rev. E 98 (2018) 042146.
+\bibitem{xu2026} X.-Z. Xu, T.-Y. Lin, G.-M. Zhang, Equivalence of residual entropy of hexagonal and cubic ices from tensor network methods, Phys. Rev. B 113 (2026) 214416; arXiv:2511.22477.
+\bibitem{li2023} D.-Z. Li, W.-J. Huang, Y. Yao, X.-B. Yang, Exact results for the residual entropy of ice hexagonal monolayer, Phys. Rev. E 107 (2023) 054121.
+\bibitem{srimani} S. Srimani, J. Verstra\"ete, J. Yang, Counting Eulerian orientations in regular graphs, arXiv:2611.29726 (2026).
+\bibitem{mcbee} J. McBee, Certified upper bound $w\le1.520213$ for the residual entropy of cubic ice on the diamond lattice, Zenodo (2026), doi:10.5281/zenodo.25643792.
+\bibitem{boruszewski} K. Boruszewski, An edge-disjoint loop-gas lower bound for the residual entropy of cubic ice on the diamond lattice, Zenodo (2026), doi:10.5281/zenodo.24760180.
+\bibitem{hernandez} J. Hernandez, Certified bounds for the ice model on $\mathbb Z^3$ and $\mathbb Z^4$, Zenodo (2026), doi:10.5281/zenodo.25140792.
+\bibitem{isaev} M. Isaev, B. D. McKay, R.-R. Zhang, Correlation between residual entropy and spanning tree entropy of ice-type models on graphs, Ann. Inst. Henri Poincare D (2025), doi:10.4171/aihpd/207; arXiv:2409.04989.
+\bibitem{hasheminezhad} M. Hasheminezhad, M. Isaev, B. D. McKay, R.-R. Zhang, On Pauling's residual entropy estimate for regular graphs with growing degree, arXiv:2509.20671 (2025).
+\end{thebibliography}
 \end{document}

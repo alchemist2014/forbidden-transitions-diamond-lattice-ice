@@ -1,4 +1,4 @@
-# Exact values (v17, 2026-12-28)
+# Exact values (v18, 2026-12-28)
 
 Z(5,5) = 3,602,625
 Z(5,6) = 296,516,825
@@ -23,3 +23,8 @@ Checks: n=3 (27, 27); Z(5,k) reproduced for k = 5 to 10; weight 5 at n=6 equals 
 orbit representatives at n=7 agree. Direct max flow over every t (flow3.c): 6 states at k=7, 3 at
 k=8, 1 at k=9, all equal.
 Chunk outputs: new_n6k6.txt, new_n6k7.txt, new_n6k8.txt, new_n5k9.txt, new_n5k10.txt, new_n7k6.txt, new_n6k9.txt.
+
+v18 recount: recount/recount.c decides every pair (s,t) separately by a bipartite b-matching and
+shares no code with zcount3.c. Full totals agree for Z(5,5), Z(5,6), Z(5,7), Z(6,6), Z(6,7) and
+Z(7,6); raw outputs in recount/r_*.txt. Z(6,8) and Z(6,9) have not been recounted in full; they
+rest on zcount3.c and on the sample checks above.

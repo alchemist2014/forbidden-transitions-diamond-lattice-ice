@@ -42,6 +42,18 @@ chunk can be compared without repeating a whole run.
 - `./zcount_n6 K S list < masks.txt` prints the forbidden count for each s given as a bit mask.
   Bit x*n+y is the site (x,y).
 
+## Recount (v18)
+- `recount/recount.c` is a second program that decides every pair (s,t) separately by a bipartite
+  b-matching. It uses no matroid argument and shares no code with `zcount3.c`.
+
+      cd recount
+      gcc -O3 -march=native -fopenmp -DM=6 recount.c
+      ./a.out 6 0 0 1000
+
+  The arguments are `K lo hi chunk`. The raw outputs are `recount/r_*.txt`. The full totals agree
+  for Z(5,5), Z(5,6), Z(5,7), Z(6,6), Z(6,7) and Z(7,6); Z(6,8) and Z(6,9) have not been
+  recounted in full. See `recount/README.md`.
+
 ## Extend it
 - Next cases: Z(6,10) and up to Z(6,18), then Z(7,7) and higher. By complement symmetry Z(n,k) = Z(n,n^2-k).
 - Compile with `-DM=n`. States are 64-bit masks, so n is at most 8. It has been tested for n = 3 to 7 only.

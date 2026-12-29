@@ -1,0 +1,3 @@
+n=5 K=6 maps=150 reps=1252 weight_sum=177100 subsets=177100 OK
+chunk 0..1252 total 296516825 sec 1
+GRAND 296516825 over 0..1252

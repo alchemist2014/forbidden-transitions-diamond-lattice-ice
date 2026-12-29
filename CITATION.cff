@@ -5,8 +5,8 @@ authors:
     given-names: Jamar
     orcid: "https://orcid.org/0009-0006-2122-6991"
 title: "Forbidden transitions and complete-support sectors in periodic diamond-lattice ice transfer matrices"
-version: 1.0.0
-date-released: "2026-12-24"
+version: 1.1.0
+date-released: "2026-12-28"
 license: Apache-2.0
 repository-code: "https://github.com/alchemist2014/forbidden-transitions-diamond-lattice-ice"
 keywords:
