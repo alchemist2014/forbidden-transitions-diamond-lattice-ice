@@ -38,10 +38,17 @@ classification of its weight sectors.
 - Recount: `recount/recount.c` decides every pair (s,t) separately by a bipartite b-matching and
   confirms Z(5,5), Z(5,6), Z(5,7), Z(6,6), Z(6,7) and Z(7,6) in full (see `recount/README.md`).
   Z(6,8) and Z(6,9) have not been recounted in full.
+- Growth theorem (v19): for fixed k >= 5 and n >= k, Z(n,k) = (12 + O(1/N)) N C(N,k-5) C(N,k),
+  N = n^2; next term 1 + (32k-250)/(3N) + O(1/N^2); the six-shape classification and the 4x4
+  box classification (129 sets, 219 5-subsets, 219/219 reduced certificates) used in the proof.
+- Exact weight-six polynomial (v19): 180 Z(n,6) = 3N^8 - 103N^7 - 693N^6 + 91955N^5 - 2012478N^4
+  + 21147068N^3 - 110310972N^2 + 262986120N for every n >= 7 (polynomiality for n >= 25 proved;
+  the values at 7 <= n <= 32 are computed directly, Table in the paper and growth/values-z6.txt).
+  Z(8,6) is confirmed by a second method (box method).
 
 ## Contents
 
-- `paper/main.tex`, `paper/main.pdf` (8 pages), `paper/references.bib`
+- `paper/main.tex`, `paper/main.pdf`, `paper/references.bib`
 - `src/`: ice_enum.py (brute force n=1,2), ice_transfer.py (layer transfer n=1,2),
   ice_n3.py (n=3 transfer matrix and trace), f_sector.c (subset enumeration)
 - `data/`: SECTOR_VALIDATION.json, MISSING_54_ENTRIES.csv, GENERAL_SECTOR_TESTS.csv,
@@ -50,6 +57,9 @@ classification of its weight sectors.
   support theorem, majority-rule characterization), zcount3.c, flow3.c, EXACT_TABLE.md, and
   LITERATURE_SEARCH_20261228.md (the literature search of December 2026)
 - `recount/`: recount.c, README.md and the raw r_*.txt outputs
+- `growth/`: z6.cpp and z6big.cpp (exact Z(n,6) = 2|G| - |G cap R(G)|), box6.c (6x6 box
+  certificate enumeration), mcsample.c (Monte Carlo), e_count.py with shapes_box_all.txt,
+  values-z6.txt (n = 6..32), reach-check/ (extra check), review-fix/
 - `REPRODUCE.sh`, `requirements.txt`, `CHECKSUMS`, `METHODOLOGY.md`
 
 ## Reproduce

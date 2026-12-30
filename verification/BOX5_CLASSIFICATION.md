@@ -10,5 +10,7 @@ hill climbing over dense sets at n=6 reached only q=6 (e.g. the diagonal plus (4
 
 ## Minimal weight-six obstructions in the 5x5 box
 Of the 3,400 qualifying sets (q<=5, |B|>q), 3,400 all satisfy min(6,b)-q>0. Inclusion-minimal
-ones: 54 = 33 of type (q=4,a=5,b=5) + 21 of type (q=5,a=6,b=6). The 21 six-point shapes are
-exactly the 21 translation classes found in the 6x6 box (all fit in 5x5).
+ones: 54 = 33 of type (q=4,a=5,b=5) + 21 of type (q=5,a=6,b=6). Up to translation the 33
+five-point sets are 3 classes (the certificates A_b) and the 21 six-point sets are 3 classes
+(multiplicities 6, 9, 6). The 6x6 box has 21 translation classes of six-point q=5 sets; the 3
+classes above are the ones that fit in 5x5 (corrected 2026-12-29).

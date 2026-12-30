@@ -1,12 +1,12 @@
-cff-version: 1.2.0
+cff-version: 1.3.2
 message: "If you use this work, please cite it as below."
 authors:
   - family-names: Johnson
     given-names: Jamar
     orcid: "https://orcid.org/0009-0006-2122-6991"
 title: "Forbidden transitions and complete-support sectors in periodic diamond-lattice ice transfer matrices"
-version: 1.1.0
-date-released: "2026-12-28"
+version: 1.3.2
+date-released: "2026-12-29"
 license: Apache-2.0
 repository-code: "https://github.com/alchemist2014/forbidden-transitions-diamond-lattice-ice"
 keywords:

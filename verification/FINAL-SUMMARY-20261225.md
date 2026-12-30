@@ -11,7 +11,8 @@
    Z(n,5) = 6N[C(N-5,5)+C(N-7,5)] - 36N^2 + 573N; Z(n,N-5)=Z(n,5).
 7. Weight-six localization to a 5x5 box for n>=6; 54 minimal weight-six shapes in the 5x5 box.
 8. Weight-six bounds: Z(n,6) >= N*C(N-7,6) + 15N*C(N-6,6) (n>=5);
-   Z(n,6) >= 42N*C(N-6,6) - 441N^2 + 8517N (n>=7).
+   Z(n,6) >= 6N*C(N-6,6) - 9N^2 + 171N (n>=6). [corrected 2026-12-29: the 21 minimal six-point
+   sets are 3 translation classes; the old 42N/441/8517 counted translates as distinct]
 
 ## Exact values (computation)
 n=3: Z(3,4)=Z(3,5)=27.

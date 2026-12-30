@@ -60,3 +60,19 @@ chunk can be compared without repeating a whole run.
 - Chunk totals are 64-bit and the grand total is 128-bit but printed as 64-bit. Keep chunks small for large cases.
 - Open: a closed formula for Z(n,6), and a proof or counterexample for certificate localization at k = 7, 8, 9.
 - `MATROID-ARGUMENT.md` has the proof behind the search. Corrections are welcome as GitHub issues.
+
+## Weight six and the growth theorem (v19)
+- `growth/z6.cpp` (bitset 448, n <= 21) and `growth/z6big.cpp` (bitset 1024, n <= 32) compute
+  Z(n,6) = 2|G| - |G cap R(G)| by the box method (G = pairs with a violated cut in a translate
+  of the 5x5 box):
+
+      cd growth
+      g++ -O2 -o z6 z6.cpp && ./z6 7 1        # n, then 1 to compute the intersection
+      g++ -O2 -o z6big z6big.cpp && ./z6big 25 1
+
+  `./z6 n 1` prints certs, sTypes, G, I and Z. Expected: n=7 Z=204773558829, n=8
+  Z=2299357043328, n=9 Z=18064221811533; the table in the paper lists 7 <= n <= 32 and
+  `growth/values-z6.txt` has the same values with the flag Z == P(n^2).
+- `growth/e_count.py 6 6` (needs `growth/shapes_box_all.txt`, 3,400 masks) gives |E| at n = 6.
+- `growth/reach-check/reach.cpp` is an extra check of the locality lemma (see its RESULTS.md);
+  the proof of Lemma 7 in the paper does not depend on it.

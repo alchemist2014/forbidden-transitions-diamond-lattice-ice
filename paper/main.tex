@@ -7,7 +7,7 @@
 \theoremstyle{definition}
 \newtheorem{definition}{Definition}
 \title{Forbidden Transitions and Complete-Support Sectors in Periodic Diamond-Lattice Ice Transfer Matrices}
-\author{Jamar Johnson\thanks{Independent Researcher. ORCID 0009-0006-2122-6991. AI-use disclosure: the mathematics, proofs and computations were produced with AI assistance (Hermes Agent with DeepSeek V4.1 Flash 1214); the counting program \texttt{zcount3.c} and the checks of Section~\ref{sec:matroid} were written with Claude, Anthropic, and so was the recount program \texttt{recount.c}; all computations and proofs were machine-checked where stated.}}
+\author{Jamar Johnson\thanks{Independent Researcher. ORCID 0009-0006-2122-6991. AI-use disclosure: the mathematics, proofs and computations were produced with AI assistance (Hermes Agent with DeepSeek V4.1 Flash 1214); the counting program \texttt{zcount3.c} and the checks of Section~\ref{sec:matroid} were written with Claude, Anthropic, and so was the recount program \texttt{recount.c}; in Section~\ref{sec:growth} the growth theorem was proved by Hermes Agent with DeepSeek V4.1 Flash 1214 and checked by Claude (Anthropic), who also derived the next-term coefficient and the weight-six polynomial and proved Lemmas~\ref{lem:reach} and~\ref{lem:poly}; all computations and proofs were machine-checked where stated.}}
 \date{Draft, December 2026}
 \begin{document}
 \maketitle
@@ -25,7 +25,10 @@ small-torus counts $6, 2970, 21031880148$ for $n=1,2,3$, or the weight-five form
 structure of the feasible states is a corollary of standard results on submodular functions
 \cite[Theorem~4.15]{murota}, \cite[Theorem~39.6]{schrijver}; it yields exact counts at $n=6$ and
 $n=7$. An independent recount that decides every pair by a bipartite $b$-matching confirms the
-totals for $Z(5,5)$, $Z(5,6)$, $Z(5,7)$, $Z(6,6)$, $Z(6,7)$ and $Z(7,6)$.
+totals for $Z(5,5)$, $Z(5,6)$, $Z(5,7)$, $Z(6,6)$, $Z(6,7)$ and $Z(7,6)$. For fixed $k\ge5$ we prove
+$Z(n,k)=(12+O(1/N))\,N\binom{N}{k-5}\binom{N}{k}$ for $n\ge k$, give the next term
+$1+(32k-250)/(3N)+O(N^{-2})$ (proved for $k=5,6$), the exact polynomial $Z(n,6)=P(N)$ valid for
+all $n\ge7$ (polynomiality is proved for $n\ge25$, and the values at $7\le n\le32$ are computed directly), and the values $Z(n,6)$ for $7\le n\le32$.
 \end{abstract}
 \section{Introduction}
 Ice-rule configurations on the diamond lattice are the Eulerian orientations of its 4-regular
@@ -61,7 +64,11 @@ $A(x)-B(x+e)$ for $e\in\{(0,0,0),(1,0,0),(0,1,0),(0,0,1)\}$. An Eulerian orienta
 vertex out-degree $2$. The layer transfer matrix $T_n$ acts on states $s\in\{0,1\}^{\mathbb Z_n^2}$
 (orientations of the $n^2$ crossing edges) with $T_n(s,t)$ equal to the number of fillings of the
 layer with incoming state $s$ and outgoing state $t$. The row constraint at a cell is
-$a+b+c=2-t$ and the column constraint is $a(x,y)+b(x-1,y)+c(x,y-1)=2-s(x,y)$ with binary $a,b,c$.
+$a+b+c=2-t$ and the column constraint is $a(x,y)+b(x-1,y)+c(x,y-1)=2-s(x,y)$ with binary $a,b,c$. We write $Z(n,k)$ for the number of \emph{forbidden} pairs $(s,t)$ of weight $k$,
+i.e.\ pairs with $T_n(s,t)=0$ (equivalently $Z(n,k)=\sum_s(\binom{N}{k}-|B_s|)$, Section~\ref{sec:matroid}),
+and $N=n^2$. For $A\subseteq\mathbb Z_n^2$ we write $\deg_A(v)=|\{u\in A:\ v\in N(u)\}|$ (so
+$\deg_A(v)\in\{0,1,2,3\}$), $B(A)=\{v:\deg_A(v)\ge2\}$, $C(A)=\{v:\deg_A(v)=1\}$,
+$d(A)=|\{v:\deg_A(v)=3\}|$, $q(A)=|A|-d(A)$ and $D(A;s,t)=|s\cap B(A)|-|t\cap A|-q(A)$.
 \section{Conserved flux}
 Summing both families of constraints over the layer gives the following.
 \begin{lemma}\label{lem:flux}
@@ -83,8 +90,9 @@ The theorem is Gale's feasibility theorem \cite{gale} applied to the layer netwo
 certificate lemma of Section~\ref{sec:flow} gives the cut calculation. Writing $a=|A|$,
 $b=|B(A)|$ ($\deg_A\ge2$), $c=|C(A)|$ ($\deg_A=1$), $d=\#\{v:\deg_A(v)=3\}$, the
 deficit is $D(A;s,t)=2a-2b-c-|\mathrm{supp}(t)\cap A|+|\mathrm{supp}(s)\cap B(A)|$, and using
-$3a=c+2b+d$ we obtain $D=2a-2b-c=q(A)$-type simplification: $D_{\max}(A,k)=\min(k,b)-\max(0,k+a-N)-q(A)$
-with $q(A)=a-d$. Consequently forbidden transitions exist at weight $k$ iff there is $A$ with
+$3a=c+2b+d$ we obtain $2a-2b-c=d-a=-q(A)$ with $q(A)=a-d$, so
+$D(A;s,t)=|\mathrm{supp}(s)\cap B(A)|-|\mathrm{supp}(t)\cap A|-q(A)$; its maximum over pairs of weight $k$ is
+$D_{\max}(A,k)=\min(k,b)-\max(0,k+a-N)-q(A)$. Consequently forbidden transitions exist at weight $k$ iff there is $A$ with
 $\min(b(A),N-a)>q(A)$ and $k\ge q(A)+1$; the smallest forbidden weight is
 $f(n)=1+\min\{q(A):\min(b(A),N-|A|)>q(A)\}$.
 \section{Small cases and the general sector theorem}\label{sec:sector}
@@ -150,7 +158,7 @@ Z(n,5)\;\ge\;6n^2\binom{n^2-10}{5}\quad(n\ge5).
 \]
 The bipartite layer automorphism $\phi(L(x,y))=R(-x,-y)$, $\phi(R(x,y))=L(-x,-y)$ gives
 $T_n(s,t)=T_n(I(t),I(s))$ with $I(x,y)=(-x,-y)$. Applying it to the family $F$ above produces a
-second forbidden family $R(F)$ of the same size disjoint from... and intersecting $F$ in
+second forbidden family $R(F)$ of the same size, which meets $F$ in
 $576,5400,19548$ pairs for $n=4,5,6$ respectively; hence
 \[
 Z(n,5)\;\ge\;12n^2\binom{n^2-10}{5}-36n^4 \;=\; \frac{N^6}{10}(1+o(1))\quad(N=n^2).
@@ -170,12 +178,12 @@ between the six certificate shapes; they lie in $dx\in[0,4]$, $dy\in[-6,-2]$, so
 is injective for $n\ge7$, and $n=5,6$ are checked directly. In particular
 $Z(n,5)\sim N^6/10$ and $Z(n,5)/\binom{N}{5}^2\sim 1440/N^4$.
 For weight six the seven-point witness gives $Z(n,6)\ge N\binom{N-7}{6}$, and six-point
-obstructions with $a=6$, $d=1$, $q=5$ (21 translation classes in a $6\times6$ box, giving 15
-distinct $B$-translation classes with $|B\cap(B+w)|\le4$ and $B(A_7)$ not among them) give
-$Z(n,6)\ge N\binom{N-7}{6}+15N\binom{N-6}{6}$.
+obstructions with $a=6$, $d=1$, $q=5$ (21 translation classes in a $6\times6$ box; their $B$-sets
+give 15 distinct translation classes, none a translate of $B(A_7)$, with $|B\cap(B+w)|\le5$ for
+$w\ne0$) give $Z(n,6)\ge N\binom{N-7}{6}+15N\binom{N-6}{6}$.
 
 
-\section{Weight six: localization and minimal obstructions}
+\section{Weight six: localization and minimal obstructions}\label{sec:weight6}
 For $|s|=|t|=6$ the deficit condition $D(A;s,t)>0$ forces $q(A)\in\{4,5\}$. If $q=4$ the weight-five
 localization applies. If $q=5$ and $A$ has an empty row, then no row is full (an empty and a full
 row force $q\ge n$), so at most five rows and (dually) at most five columns are occupied, and
@@ -185,14 +193,18 @@ row and the reversal $A'=I(R\setminus B(A))$ has an empty row with $D(A';I(t),I(
 $n\ge6$ every violated weight-six pair has a certificate for $(s,t)$ or $(I(t),I(s))$ in a
 translated $5\times5$ box. Exhaustive enumeration of the $5\times5$ box gives $3{,}400$
 qualifying subsets ($q\le5$, $|B|>q$), of which $54$ are inclusion-minimal: $33$ of type
-$(q,a,b)=(4,5,5)$ and $21$ of type $(5,6,6)$. The $21$ six-point shapes give a family
-$\mathcal F_{6a}$ with $|\mathcal F_{6a}|=21N\binom{N-6}{6}$; the forbidden relative
-displacements for its $441$ type pairs total $8517$, and a modular count gives
-$|\mathcal F_{6a}\cap R(\mathcal F_{6a})|=N(441N-8517)$ for $n\ge7$. Hence for $n\ge7$
+$(q,a,b)=(4,5,5)$ and $21$ of type $(5,6,6)$. Up to translation the $33$ five-point sets are
+$3$ classes (the certificates $A_b$ of Section~\ref{sec:weight5}) and the $21$ six-point sets
+are $3$ classes (multiplicities $6,9,6$). The $3$ six-point classes give a family
+$\mathcal F_{6a}$ with $|\mathcal F_{6a}|=3N\binom{N-6}{6}$; the forbidden relative
+displacements for its $9$ type pairs total $171$ (diagonal $17$, off-diagonal $20$), and a
+modular count gives $|\mathcal F_{6a}\cap R(\mathcal F_{6a})|=N(9N-171)$ for $n\ge7$. Hence for
+$n\ge7$
 \[
-Z(n,6)\;\ge\;42N\binom{N-6}{6}-441N^2+8517N .
+Z(n,6)\;\ge\;6N\binom{N-6}{6}-9N^2+171N .
 \]
-At $n=5$ an exact computation (bitset union over the $21{,}480$ qualifying subsets of $\mathbb Z_5^2$,
+(The $21$ and $33$ are the numbers of literal inclusion-minimal subsets of the box; up to translation they are $3$ classes each. The $21$ translation classes and $15$ $B$-classes quoted above are those of the $6\times6$ box, a different count.)
+At $n=5$ an exact computation (bitset union over the $21{,}480$ qualifying subsets of $\mathbb Z_5^2$, i.e.\ those with $\min(6,|B|)-\max(0,6+|A|-N)-q>0$,
 two independent implementations) gives $Z(5,6)=296{,}516{,}825$; a chunked bitset enumeration at
 weight seven gives $Z(5,7)=6{,}034{,}849{,}325$, at weight eight $Z(5,8)=56{,}921{,}790{,}000$
 (recomputed via translation-orbit representatives after a cap-truncation error in an earlier
@@ -277,6 +289,164 @@ Z(6,6)=10{,}646{,}442{,}936,\qquad Z(7,6)=204{,}773{,}558{,}829,\qquad Z(6,7)=76
 \[
 Z(6,8)=25{,}292{,}460{,}967{,}686,\qquad Z(6,9)=465{,}939{,}683{,}762{,}904.
 \]
+
+
+\section{Growth of $Z(n,k)$ for fixed $k$}\label{sec:growth}
+
+The results of this section were proved by Hermes Agent with DeepSeek V4.1 Flash 1214 (Theorem~\ref{thm:growth} and the localization lemma) and checked by Claude (Anthropic), who also derived Theorem~\ref{thm:next} and the polynomial of Theorem~\ref{thm:k6poly} and proved Lemmas~\ref{lem:reach} and~\ref{lem:poly}. Write $N=n^2$.
+
+\begin{lemma}[localization]\label{lem:local}
+Let $n\ge k$ and let $|s|=|t|=k$ with $D(A;s,t)>0$ for some $A$. Then a translate of a box of side at most $k-1$ contains a set $A^*$ with $q(A^*)\ge4$ and $D(A^*;s,t)>0$, or a translate contains such an $A^*$ with $D(A^*;I(t),I(s))>0$.
+\end{lemma}
+
+\begin{proof}
+Split $A$ into components of the auxiliary graph (steps $\pm e_1,\pm e_2,\pm(e_1-e_2)$); $D$, $q$, $B$ are additive over components, so take a component with $D>0$. Then $q\le k-1$.
+
+For a row $y$ let $A_y=\{x:(x,y)\in A\}$, $c_y=|A_y|$ and $r_y$ the number of cyclic runs of $A_y$ (so $r_y=0$ when $c_y=0$ or $c_y=n$). Since $d=\#\{v\in R:\deg_A(v)=3\}=\#\{(x,y)\in A:(x-1,y)\in A,\ (x,y-1)\in A\}$ and $d_y:=\#\{x\in A_y\cap(A_y+1):x\in A_{y-1}\}\le|A_y\cap(A_y+1)|=c_y-r_y$,
+\[
+q=\sum_y(c_y-d_y)\ \ge\ \sum_y r_y ,
+\]
+so $q$ is at least the number of partial rows (rows with $0<c_y<n$), and by the same argument with columns at least the number of partial columns. Also, if row $y$ is full and row $y-t$ is empty (rows read cyclically, $t\ge1$), then $d_{y-j+1}\le c_{y-j}$ gives $q\ge\sum_{j=1}^{t}(c_{y-j+1}-c_{y-j})=c_y-c_{y-t}=n$; in particular a full row and an empty row give $q\ge n$, and a full column and an empty row are incompatible because a full column meets every row.
+
+If $A$ has an empty row, then $q\le k-1\le n-1$ excludes a full row; every occupied row is partial and contributes at least $1$ to $q$, so at most $q$ rows and, with an empty row, at most $q$ columns are occupied; connectedness makes them cyclic intervals and $A$ lies in a box of side at most $q\le k-1$. If $q\le3$, then $b(A)\le q$ by a finite check over the $512$ subsets of a $3\times3$ box ($160$ with $q\le3$, of which $159$ are nonempty, all with $b\le q$), so $D\le b-q\le0$, a contradiction; hence $q\ge4$. If $A$ has no empty row, either all $n$ rows are partial ($q\ge n$, impossible) or some row is full; then $B(A)$ contains that full row (each right vertex of the row has two horizontal left neighbours in $A$), so $R\setminus B(A)$ has an empty row, $A'=I(R\setminus B(A))$ has an empty row, and $D(A';I(t),I(s))>0$ by Lemma~\ref{lem:rev}; the previous case applied to a component of $A'$ gives the claim.
+\end{proof}
+
+\begin{lemma}[reversal at cut level]\label{lem:rev}
+Let $A\subseteq\mathbb Z_n^2$ with $D(A;s,t)>0$ and put $A'=I(R\setminus B(A))$, where $I(x,y)=(-x,-y)$. Then $D(A';I(t),I(s))>0$.
+\end{lemma}
+
+\begin{proof}
+By the cut criterion, $D(A;s,t)>0$ means that the minimum over $B\subseteq R$ of the cut capacity $r(A)+e(A,R\setminus B)+c(B)$ is $<D$, where $r(u)=2-t(u)$, $c(v)=2-s(v)$ and $e$ counts edges from $A$ to $R\setminus B$; the minimum is attained at $B=B(A)$: since $c(v)\in\{1,2\}$ and $c(v)\le2$, $\min(c(v),\deg_A(v))=c(v)$ for $v\in B(A)$ and $=\deg_A(v)$ for $v\notin B(A)$, so $B(A)$ minimises $\sum_{v\notin B}\deg_A(v)+\sum_{v\in B}c(v)$. Reverse the layer network (source and sink exchanged, the two vertex classes exchanged) and reindex by $I$: the reversed network is the layer network for the boundary pair $(I(t),I(s))$, and the cut with source side $\{s_0\}\cup A\cup B(A)$ becomes the cut with left part $A'=I(R\setminus B(A))$ of the same capacity. Hence the minimum cut for $(I(t),I(s))$ is $<D$, i.e.\ $D(A';I(t),I(s))>0$.
+\end{proof}
+
+\begin{lemma}[six shapes]\label{lem:six}
+Among the $2^{16}$ subsets of a $4\times4$ box, $129$ satisfy $q\le4$ and $|B|>q$, all with $q=4$. Every $5$-subset $S$ of $B(A)$ over these sets ($219$ in all) is a translate $S_b+w$ of one of the six shapes $S_b=B_0\setminus\{b\}$, $B_0=\{(-2,3),(-1,2),(-1,3),(0,1),(0,2),(0,3)\}$, and the reduced certificate $A^{(b)}+w$ is contained in $A$, where $A^{(b)}$ is the $5$-point set $A_b$ for $b\in\{(-2,3),(0,1),(0,3)\}$ and $A_7$ (seven points, $|B(A_7)|=6$) for the other three $b$.
+\end{lemma}
+
+For $b\in B_0$ and $w\in\mathbb Z_n^2$ let $F_b(w)$ be the set of pairs $(s,t)$ with $|s|=|t|=k$, $S_b+w\subseteq s$, $b+w\notin s$ for the three $A_7$ values of $b$, and $t\cap(A^{(b)}+w)=\emptyset$; every such pair has $D(A^{(b)}+w;s,t)=1$. Let $F^*_k=\bigcup_{b,w}F_b(w)$ and $R(F^*_k)=\{(s,t):(I(t),I(s))\in F^*_k\}$. Indeed, Lemma~\ref{lem:local} gives a certificate $A^*$ in a box of side at most $k-1$ with $q(A^*)\ge4$ and $D(A^*;s,t)>0$, or a certificate $C$ in such a box with $D(C;I(t),I(s))>0$ (the reversed direction). In the direction $(s,t)$ with certificate $A^*$: if $|s\cap B(A^*)|=5$ then $|t\cap A^*|+q(A^*)\le4$, so $q(A^*)=4$ and $|t\cap A^*|=0$. If $A^*$ has an empty row it lies in a box of side at most $q(A^*)=4$; Lemma~\ref{lem:six} gives $S:=s\cap B(A^*)=S_b+w$ with $A^{(b)}+w\subseteq A^*$; for the three $A_7$ values of $b$ one has $B(A_7)=B_0\ni b$, so $b+w\in B(A^{(b)})+w\subseteq B(A^*)\setminus S$ and $b+w\notin s$; and $t\cap(A^{(b)}+w)=\emptyset$ because $A^{(b)}+w\subseteq A^*$; hence $(s,t)\in F_b(w)\subseteq F^*_k$. If $A^*$ has no empty row then some row is full, $A^{*\prime}=I(R\setminus B(A^*))$ has an empty row and $D(A^{*\prime};I(t),I(s))>0$ by Lemma~\ref{lem:rev}; a component $C$ of $A^{*\prime}$ with $D(C;I(t),I(s))>0$ is handled by the reversed direction. If $|s\cap B(A^*)|\ge6$ the pair lies in $E$. In the reversed direction, with a certificate $C$ in a box of side at most $k-1$ and $D(C;I(t),I(s))>0$: if $|I(t)\cap B(C)|\ge6$ the pair lies in $E$; if $|I(t)\cap B(C)|=5$ then $q(C)=4$ and $|s\cap C|=0$. If $C$ has an empty row, the argument above applied to the pair $(I(t),I(s))$ gives $(I(t),I(s))\in F^*_k$, hence $(s,t)\in R(F^*_k)$; if $C$ has no empty row then $C^\prime=I(R\setminus B(C))$ has an empty row and $D(C^\prime;t,s)>0$ by Lemma~\ref{lem:rev}, and the original direction applied to $(s,t)$ with the certificate $C^\prime$ puts the pair in $F^*_k$ or in $E$ (no further reversal occurs, since $C^\prime$ has an empty row). Hence every forbidden pair lies in $F^*_k\cup R(F^*_k)\cup E$, where $E$ is the set of pairs having a certificate $A$ in a box of side at most $k-1$ with $|s\cap B(A)|\ge6$, or a certificate $C$ in such a box with $|I(t)\cap B(C)|\ge6$; $E$ is closed under $R$. Moreover $|F_b(w)|=\binom{N-5}{k-5}\binom{N-5}{k}$ for the three $5$-point shapes and $\binom{N-6}{k-5}\binom{N-7}{k}$ for the three $A_7$ shapes, the overlaps inside $F^*_k$ are $O(N^{2k-5})$, $|F^*_k\cap R(F^*_k)|=O(N^{2k-8})$, and $|E|=O(N^{2k-5})$ (for each translate and each of the at most $2^{(k-1)^2}$ subsets of the box the number of pairs with $|s\cap B(A)|\ge6$ is at most $2^b\binom{N}{k-6}\binom{N}{k}$). This proves Theorem~\ref{thm:growth}:
+\[
+Z(n,k)\ge 2|F^*_k|-|F^*_k\cap R(F^*_k)|,\qquad Z(n,k)\le 2|F^*_k|+|E|.
+\]
+
+\begin{theorem}\label{thm:growth}
+For every fixed $k\ge5$ and every $n\ge k$, $\displaystyle Z(n,k)=(12+O(1/N))\,N\binom{N}{k-5}\binom{N}{k}$.
+\end{theorem}
+
+\begin{theorem}[next term; derived by Claude, proved here for $k=5,6$]\label{thm:next}
+For $k=5$ and $k=6$,
+$\displaystyle Z(n,k)=12\,N\binom{N}{k-5}\binom{N}{k}\Bigl[1+\frac{32k-250}{3N}+O(N^{-2})\Bigr]$
+as $n\to\infty$: the coefficient is $-30$ for $k=5$ (from the exact weight-five formula) and $-58/3$ for $k=6$ (from Theorem~\ref{thm:k6poly}). For general fixed $k\ge5$ the same formula was derived by Claude and is stated here as a conjecture; it is verified at $k=5$ and $k=6$ only.
+\end{theorem}
+
+\begin{theorem}[exact weight-six polynomial, derived by Claude]\label{thm:k6poly}
+For every $n\ge7$, $Z(n,6)=P(N)$ (for $7\le n\le24$ the values are computed directly, Table~\ref{tab:z6}; for $n\ge25$ this is Theorem~\ref{thm:k6all}), where
+\[
+180\,P(N)=3N^8-103N^7-693N^6+91955N^5-2012478N^4+21147068N^3-110310972N^2+262986120N.
+\]
+\end{theorem}
+
+The polynomial was fitted from the values at $n=7,\dots,14$ (eight values fix its eight coefficients since $P(0)=0$); the values at $n=15,\dots,32$ were computed afterwards and agree with it. That $Z(n,6)$ is a polynomial for $n\ge25$ is proved by the next two lemmas.
+
+A \emph{box} below is a translate of the $5\times5$ box in $\mathbb Z_n^2$.
+
+\begin{lemma}[locality]\label{lem:reach}
+Let $n\ge6$ and $|s|=|t|=6$. Then $T_n(s,t)=0$ if and only if $(s,t)\in G$ or $(I(t),I(s))\in G$, where
+$(s,t)\in G$ means that some box $B'$ contains a set $A$ with $D(A;s,t)>0$. Such a box satisfies
+$|s\cap B'|\ge5$, and whether $D(A;s,t)>0$ holds depends only on $s\cap B'$ and $t\cap B'$.
+\end{lemma}
+\begin{proof}
+The equivalence is the localization of Section~\ref{sec:weight6}. If $A\subseteq B'$ then
+$B(A)\subseteq B'$: a vertex $(x,y)$ with two of its three neighbours $(x,y),(x-1,y),(x,y-1)$ in $A$ is in $A$, or
+has $(x-1,y),(x,y-1)\in A$, and then its row and its column meet $B'$. So
+$D(A;s,t)=|s\cap B(A)|-|t\cap A|-q(A)$ is determined by $s\cap B'$ and $t\cap B'$. If $D(A;s,t)>0$, then
+$q(A)\ge4$, because $|B(A)|\le q(A)$ whenever $q(A)\le3$ (see the proof of Lemma~\ref{lem:local}); hence
+$|s\cap B'|\ge|s\cap B(A)|\ge q(A)+1\ge5$.
+\end{proof}
+
+\begin{lemma}[polynomiality]\label{lem:poly}
+There is a polynomial $Q$ of degree at most $8$ with $Q(0)=0$ and $Z(n,6)=Q(n^2)$ for every $n\ge25$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:reach}, $Z(n,6)=2|G|-|G\cap R(G)|$, where $R(G)$ is the set of pairs $(s,t)$ with $(I(t),I(s))\in G$
+and $|R(G)|=|G|$. Let $n\ge25$.
+
+\emph{Cores.} Call a box \emph{$s$-full} if it holds at least five points of $s$. Suppose $s$ has an $s$-full box and let
+$U_s$ be the union of the $s$-full boxes. The set $\sigma=s\cap U_s$ has five or six points; call it the core of $s$.
+If $|\sigma|=6$ put $V_\sigma=U_s$. If $|\sigma|=5$ then $s=\sigma\cup\{p\}$; let $V_\sigma$ be the union of the boxes
+holding at least four points of $\sigma$. The boxes full for $\sigma$ are $s$-full; conversely a box that is $s$-full and
+contains $p$ would give $p\in U_s$, so the $s$-full boxes are exactly the boxes full for $\sigma$. Thus
+$U_s=U_\sigma$ depends only on $\sigma$, $U_\sigma\subseteq V_\sigma$, and the sets $s$ with core $\sigma$ are exactly the
+sets $\sigma\cup\{p\}$ with $p\notin V_\sigma$. Fix one full box $B_0$ for $\sigma$. Every box used in $U_\sigma$ or
+$V_\sigma$ holds at least four points of $\sigma$. If $|\sigma|=5$ then $\sigma\subseteq B_0$, and if $|\sigma|=6$ then
+$B_0$ misses at most one point of $\sigma$ and the box holds at least five; in both cases the box meets $B_0$. Hence
+$U_\sigma\cup V_\sigma$ lies in the $13\times13$ square $W_\sigma$ obtained by enlarging $B_0$ by four cells on each side.
+Since $13<n$, up to translation there are finitely many cores, their list does not depend on $n$ (it is the list in
+$\mathbb Z^2$), $|U_\sigma|$ and $|V_\sigma|$ do not depend on $n$, and each core has $N$ distinct translates. The same
+definitions apply to $t$.
+
+\emph{The term $|G|$.} By Lemma~\ref{lem:reach} a pair in $G$ has an $s$-full box, and membership depends only on
+$\sigma$ and $t\cap U_\sigma$, since $s\cap B'=\sigma\cap B'$ for every $s$-full box $B'$. For each core type there are $N$
+translates, $N-|V_\sigma|$ choices of $p$ if $|\sigma|=5$ (one choice if $|\sigma|=6$), and
+$\binom{N-|U_\sigma|}{6-j}$ sets $t$ with a prescribed intersection of size $j$ with $U_\sigma$. So $|G|$ is $N$ times a
+polynomial in $N$ of degree at most $7$.
+
+\emph{The term $|G\cap R(G)|$.} Such a pair has an $s$-full box and a $t$-full box. Let $\sigma$ and $\tau$ be the cores,
+$p$ the possible sixth point of $s$ and $q$ the possible sixth point of $t$. By Lemma~\ref{lem:reach}, $(s,t)\in G$ is a
+condition on $\sigma$ and $t\cap U_\sigma$, and, since $I$ maps boxes to boxes, $(s,t)\in R(G)$ is a condition on $\tau$ and
+$s\cap U_\tau$. So, for fixed $\sigma$ and $\tau$, the first condition involves only $q$ and the second only $p$, and the
+number of pairs with these cores is a product $g\,h$. Here $g$ is the number of $q\notin V_\tau$ for which the first
+condition holds; the condition is the same for all $q\notin U_\sigma$, so
+\[
+g=\varepsilon\,\bigl(N-|U_\sigma\cup V_\tau|\bigr)+g',\qquad \varepsilon\in\{0,1\},\quad 0\le g'\le|U_\sigma\setminus V_\tau|,
+\]
+where $\varepsilon$ and $g'$ depend only on the position of $\tau$ relative to $\sigma$ (if $|\tau|=6$ there is no $q$ and
+$g\in\{0,1\}$). The factor $h$ has the same form with the roles of $\sigma$ and $\tau$ exchanged.
+Fix the types of $\sigma$ and $\tau$ and let $e\in\mathbb Z_n^2$ be the offset between their reference boxes. The squares
+$W_\sigma$ and $W_\tau$ meet only if $e$ is the residue of a vector in $[-12,12]^2$; as $n\ge25$ these are $625$ distinct
+offsets, and for each of them $W_\sigma\cup W_\tau$ lies in a $25\times25$ square, which embeds in $\mathbb Z_n^2$. So for
+these offsets $\varepsilon$, $g'$, $|U_\sigma\cup V_\tau|$ and the corresponding quantities of $h$ are the values computed in
+$\mathbb Z^2$ and do not depend on $n$. For each of the other $N-625$ offsets $W_\sigma\cap W_\tau=\emptyset$, so
+$|U_\sigma\cup V_\tau|=|U_\sigma|+|V_\tau|$, the sets $\tau\cap U_\sigma$ and $\sigma\cap U_\tau$ are empty, and $g$ and $h$
+do not depend on $e$ or, apart from the displayed $N$, on $n$. Summing over $e$ and over the $N$ translates, $|G\cap R(G)|$ is $N$ times a polynomial in $N$
+of degree at most $3$.
+
+Hence $Z(n,6)$ is $N$ times a polynomial in $N$ of degree at most $7$, the same for all $n\ge25$.
+\end{proof}
+
+\begin{theorem}\label{thm:k6all}
+For every $n\ge25$, $Z(n,6)=P(N)$; with the exact values at $7\le n\le24$, $Z(n,6)=P(N)$ for every $n\ge7$.
+\end{theorem}
+\begin{proof}
+Let $Q$ be the polynomial of Lemma~\ref{lem:poly}. The eight exact values at $n=25,\dots,32$ equal $P(n^2)$
+(Table~\ref{tab:z6}), and $Q(0)=P(0)=0$. So $Q-P$ has degree at most $8$ and nine zeros, and $Q=P$. The exact values
+at $7\le n\le24$ also equal $P(n^2)$.
+\end{proof}
+
+At $n=6$ the value differs from $P(36)$ by $388{,}800$ ($P(36)-Z(6,6)=388{,}800$).
+
+\paragraph{Values at weight six.} The exact values are in Table~\ref{tab:z6}. The counting program uses a
+$1024$-bit set for the cells and therefore stops at $n=32$.
+\begin{table}[ht]
+\centering
+\begin{tabular}{rr@{\qquad}rr}
+$n$ & $Z(n,6)$ & $n$ & $Z(n,6)$\\ \hline
+$7$ & $204{,}773{,}558{,}829$ & $20$ & $9{,}974{,}320{,}597{,}949{,}949{,}600$ \\
+$8$ & $2{,}299{,}357{,}043{,}328$ & $21$ & $21{,}966{,}356{,}679{,}769{,}003{,}509$ \\
+$9$ & $18{,}064{,}221{,}811{,}533$ & $22$ & $46{,}592{,}570{,}189{,}898{,}300{,}920$ \\
+$10$ & $109{,}696{,}513{,}649{,}400$ & $23$ & $95{,}512{,}428{,}591{,}012{,}930{,}317$ \\
+$11$ & $547{,}497{,}718{,}294{,}197$ & $24$ & $189{,}796{,}385{,}210{,}804{,}956{,}800$ \\
+$12$ & $2{,}339{,}552{,}750{,}099{,}616$ & $25$ & $366{,}551{,}697{,}901{,}399{,}318{,}125$ \\
+$13$ & $8{,}809{,}381{,}061{,}287{,}781$ & $26$ & $689{,}600{,}757{,}109{,}551{,}363{,}960$ \\
+$14$ & $29{,}854{,}543{,}829{,}771{,}192$ & $27$ & $1{,}266{,}352{,}945{,}766{,}718{,}614{,}037$ \\
+$15$ & $92{,}536{,}349{,}739{,}090{,}525$ & $28$ & $2{,}273{,}980{,}665{,}657{,}085{,}072{,}800$ \\
+$16$ & $265{,}644{,}708{,}710{,}066{,}688$ & $29$ & $3{,}999{,}352{,}340{,}724{,}335{,}014{,}149$ \\
+$17$ & $713{,}381{,}920{,}795{,}821{,}213$ & $30$ & $6{,}899{,}009{,}745{,}195{,}730{,}956{,}600$ \\
+$18$ & $1{,}806{,}766{,}582{,}950{,}671{,}544$ & $31$ & $11{,}687{,}955{,}337{,}587{,}818{,}337{,}341$ \\
+$19$ & $4{,}344{,}573{,}936{,}558{,}969{,}381$ & $32$ & $19{,}469{,}327{,}162{,}674{,}249{,}508{,}864$ \\
+\end{tabular}
+\caption{Exact values of $Z(n,6)$. Every entry equals $P(n^2)$.}\label{tab:z6}
+\end{table}
+The values for $n=8,\dots,32$ come from the box method $Z=2|G|-|G\cap R(G)|$, where $G$ is the set of pairs with a violated cut in a translate of the $5\times5$ box; at $n=8$ this is a second method, so $Z(8,6)$ is now confirmed. A third program, written from the definitions alone, recomputed $n=4,\dots,9$. The values for $n\ge10$ come from one program; the polynomial fitted at $n=7,\dots,14$ predicts all eighteen later values exactly.
 
 \begin{thebibliography}{99}
 \bibitem{li2024} D.-Z. Li, Y.-J. Cen, X. Wang, X.-B. Yang, Residual entropy of ice: a study based on transfer matrices, Phys. Rev. B 110 (2024) 195414; arXiv:2404.13897.
