@@ -1,5 +1,7 @@
 # Forbidden transitions and complete-support sectors in periodic diamond-lattice ice transfer matrices
 
+Paper: https://alchemist2014.github.io/papers/forbidden-transitions-diamond-lattice-ice/ (DOI: https://doi.org/10.5281/zenodo.25585344)
+
 Structural results on the layer transfer matrix T_n of the diamond-lattice torus (Eulerian
 orientations / ice-rule configurations), exact small-torus counts, and a complete-support
 classification of its weight sectors.
