@@ -128,7 +128,7 @@ of the transfer-matrix support to finite-torus entropy bounds remain open.
 \section{Reproducibility}
 Code and certificates are in the repository: \texttt{src/} (\texttt{ice\_enum.py},
 \texttt{ice\_transfer.py}, \texttt{ice\_n3.py}, \texttt{f\_sector.c}), \texttt{verification/}
-(\texttt{zcount3.c}, \texttt{flow3.c}, \texttt{EXACT\_TABLE.md}), \texttt{recount/}
+(\texttt{zcount3.c}, \texttt{flow3.c}, \texttt{q3check.c}, \texttt{EXACT\_TABLE.md}), \texttt{recount/}
 (\texttt{recount.c}, \texttt{r\_*.txt}), \texttt{data/} (\texttt{SECTOR\_VALIDATION.json},
 \texttt{MISSING\_54\_ENTRIES.csv}), and \texttt{REPLICATE.md} with the commands.
 
@@ -151,7 +151,7 @@ of lengths $1,2,3$: $B=\{(0,1),(0,2),(0,3),(-1,2),(-1,3),(-2,3)\}$.
 \begin{lemma}
 For $n\ge5$ and every nonzero $v\in\mathbb Z_n^2$, $|B\cap(B+v)|\le3$.
 \end{lemma}
-(The row case split gives $3$ for $b=\pm1$ or $a=\pm1$, $1$ for $b=\pm2$ or $a=\pm2$, and $0$
+(The row case split, with $v=(a,b)$, gives $3$ for $b=\pm1$ or $a=\pm1$, $1$ for $b=\pm2$ or $a=\pm2$, and $0$
 otherwise.) Hence distinct translates give pairwise disjoint sets of weight-5 forbidden pairs and
 \[
 Z(n,5)\;\ge\;6n^2\binom{n^2-10}{5}\quad(n\ge5).
@@ -308,7 +308,7 @@ q=\sum_y(c_y-d_y)\ \ge\ \sum_y r_y ,
 \]
 so $q$ is at least the number of partial rows (rows with $0<c_y<n$), and by the same argument with columns at least the number of partial columns. Also, if row $y$ is full and row $y-t$ is empty (rows read cyclically, $t\ge1$), then $d_{y-j+1}\le c_{y-j}$ gives $q\ge\sum_{j=1}^{t}(c_{y-j+1}-c_{y-j})=c_y-c_{y-t}=n$; in particular a full row and an empty row give $q\ge n$, and a full column and an empty row are incompatible because a full column meets every row.
 
-If $A$ has an empty row, then $q\le k-1\le n-1$ excludes a full row; every occupied row is partial and contributes at least $1$ to $q$, so at most $q$ rows and, with an empty row, at most $q$ columns are occupied; connectedness makes them cyclic intervals and $A$ lies in a box of side at most $q\le k-1$. If $q\le3$, then $b(A)\le q$ by a finite check over the $512$ subsets of a $3\times3$ box ($160$ with $q\le3$, of which $159$ are nonempty, all with $b\le q$), so $D\le b-q\le0$, a contradiction; hence $q\ge4$. If $A$ has no empty row, either all $n$ rows are partial ($q\ge n$, impossible) or some row is full; then $B(A)$ contains that full row (each right vertex of the row has two horizontal left neighbours in $A$), so $R\setminus B(A)$ has an empty row, $A'=I(R\setminus B(A))$ has an empty row, and $D(A';I(t),I(s))>0$ by Lemma~\ref{lem:rev}; the previous case applied to a component of $A'$ gives the claim.
+If $A$ has an empty row, then $q\le k-1\le n-1$ excludes a full row; every occupied row is partial and contributes at least $1$ to $q$, so at most $q$ rows and, with an empty row, at most $q$ columns are occupied; connectedness makes them cyclic intervals and $A$ lies in a box of side at most $q\le k-1$. If $q\le3$, then $b(A)\le q$ by a finite check over the $512$ subsets of a $3\times3$ box ($160$ with $q\le3$, of which $159$ are nonempty, all with $b\le q$; program \texttt{q3check.c}), so $D\le b-q\le0$, a contradiction; hence $q\ge4$. If $A$ has no empty row, either all $n$ rows are partial ($q\ge n$, impossible) or some row is full; then $B(A)$ contains that full row (each right vertex of the row has two horizontal left neighbours in $A$), so $R\setminus B(A)$ has an empty row, $A'=I(R\setminus B(A))$ has an empty row, and $D(A';I(t),I(s))>0$ by Lemma~\ref{lem:rev}; the previous case applied to a component of $A'$ gives the claim.
 \end{proof}
 
 \begin{lemma}[reversal at cut level]\label{lem:rev}
@@ -316,14 +316,23 @@ Let $A\subseteq\mathbb Z_n^2$ with $D(A;s,t)>0$ and put $A'=I(R\setminus B(A))$,
 \end{lemma}
 
 \begin{proof}
-By the cut criterion, $D(A;s,t)>0$ means that the minimum over $B\subseteq R$ of the cut capacity $r(A)+e(A,R\setminus B)+c(B)$ is $<D$, where $r(u)=2-t(u)$, $c(v)=2-s(v)$ and $e$ counts edges from $A$ to $R\setminus B$; the minimum is attained at $B=B(A)$: since $c(v)\in\{1,2\}$ and $c(v)\le2$, $\min(c(v),\deg_A(v))=c(v)$ for $v\in B(A)$ and $=\deg_A(v)$ for $v\notin B(A)$, so $B(A)$ minimises $\sum_{v\notin B}\deg_A(v)+\sum_{v\in B}c(v)$. Reverse the layer network (source and sink exchanged, the two vertex classes exchanged) and reindex by $I$: the reversed network is the layer network for the boundary pair $(I(t),I(s))$, and the cut with source side $\{s_0\}\cup A\cup B(A)$ becomes the cut with left part $A'=I(R\setminus B(A))$ of the same capacity. Hence the minimum cut for $(I(t),I(s))$ is $<D$, i.e.\ $D(A';I(t),I(s))>0$.
+By the cut criterion, $D(A;s,t)>0$ means that the minimum over $B\subseteq R$ of the cut capacity $D-r(A)+e(A,R\setminus B)+c(B)$ is $<D$, where $r(u)=2-t(u)$, $c(v)=2-s(v)$ and $e$ counts edges from $A$ to $R\setminus B$; the minimum is attained at $B=B(A)$: since $c(v)\in\{1,2\}$ and $c(v)\le2$, $\min(c(v),\deg_A(v))=c(v)$ for $v\in B(A)$ and $=\deg_A(v)$ for $v\notin B(A)$, so $B(A)$ minimises $\sum_{v\notin B}\deg_A(v)+\sum_{v\in B}c(v)$. Reverse the layer network (source and sink exchanged, the two vertex classes exchanged) and reindex by $I$: the reversed network is the layer network for the boundary pair $(I(t),I(s))$, and the cut with source side $\{s_0\}\cup A\cup B(A)$ becomes the cut with left part $A'=I(R\setminus B(A))$ and right part $I(L\setminus A)$, of the same capacity $D-r(A)+e(A,R\setminus B(A))+c(B(A))<D$. Hence the minimum cut for $(I(t),I(s))$ is $<D$, i.e.\ $D(A';I(t),I(s))>0$.
 \end{proof}
 
 \begin{lemma}[six shapes]\label{lem:six}
-Among the $2^{16}$ subsets of a $4\times4$ box, $129$ satisfy $q\le4$ and $|B|>q$, all with $q=4$. Every $5$-subset $S$ of $B(A)$ over these sets ($219$ in all) is a translate $S_b+w$ of one of the six shapes $S_b=B_0\setminus\{b\}$, $B_0=\{(-2,3),(-1,2),(-1,3),(0,1),(0,2),(0,3)\}$, and the reduced certificate $A^{(b)}+w$ is contained in $A$, where $A^{(b)}$ is the $5$-point set $A_b$ for $b\in\{(-2,3),(0,1),(0,3)\}$ and $A_7$ (seven points, $|B(A_7)|=6$) for the other three $b$.
+Among the $2^{16}$ subsets of a $4\times4$ box, $129$ satisfy $q\le4$ and $|B|>q$, all with $q=4$. Every $5$-subset $S$ of $B(A)$ over these sets ($219$ in all) is a translate $S_b+w$ of one of the six shapes $S_b=B_0\setminus\{b\}$, $B_0=\{(-2,3),(-1,2),(-1,3),(0,1),(0,2),(0,3)\}$, and the reduced certificate $A^{(b)}+w$ is contained in $A$, where $A^{(b)}$ is the $5$-point set $A_b$ for $b\in\{(-2,3),(0,1),(0,3)\}$ and $A_7$ (seven points, $|B(A_7)|=6$) for the other three $b$. Explicitly,
+\[
+\begin{aligned}
+A_{(-2,3)}&=\{(-1,1),(0,1),(-1,2),(0,2),(-1,3)\},\\
+A_{(0,1)}&=\{(-2,2),(-1,2),(0,2),(-2,3),(-1,3)\},\\
+A_{(0,3)}&=\{(-1,1),(0,1),(-2,2),(-1,2),(-2,3)\},\\
+A_7&=\{(-1,1),(0,1),(-2,2),(-1,2),(0,2),(-2,3),(-1,3)\},
+\end{aligned}
+\]
+all with $q=4$, $B(A_b)=S_b$ and $B(A_7)=B_0$.
 \end{lemma}
 
-For $b\in B_0$ and $w\in\mathbb Z_n^2$ let $F_b(w)$ be the set of pairs $(s,t)$ with $|s|=|t|=k$, $S_b+w\subseteq s$, $b+w\notin s$ for the three $A_7$ values of $b$, and $t\cap(A^{(b)}+w)=\emptyset$; every such pair has $D(A^{(b)}+w;s,t)=1$. Let $F^*_k=\bigcup_{b,w}F_b(w)$ and $R(F^*_k)=\{(s,t):(I(t),I(s))\in F^*_k\}$. Indeed, Lemma~\ref{lem:local} gives a certificate $A^*$ in a box of side at most $k-1$ with $q(A^*)\ge4$ and $D(A^*;s,t)>0$, or a certificate $C$ in such a box with $D(C;I(t),I(s))>0$ (the reversed direction). In the direction $(s,t)$ with certificate $A^*$: if $|s\cap B(A^*)|=5$ then $|t\cap A^*|+q(A^*)\le4$, so $q(A^*)=4$ and $|t\cap A^*|=0$. If $A^*$ has an empty row it lies in a box of side at most $q(A^*)=4$; Lemma~\ref{lem:six} gives $S:=s\cap B(A^*)=S_b+w$ with $A^{(b)}+w\subseteq A^*$; for the three $A_7$ values of $b$ one has $B(A_7)=B_0\ni b$, so $b+w\in B(A^{(b)})+w\subseteq B(A^*)\setminus S$ and $b+w\notin s$; and $t\cap(A^{(b)}+w)=\emptyset$ because $A^{(b)}+w\subseteq A^*$; hence $(s,t)\in F_b(w)\subseteq F^*_k$. If $A^*$ has no empty row then some row is full, $A^{*\prime}=I(R\setminus B(A^*))$ has an empty row and $D(A^{*\prime};I(t),I(s))>0$ by Lemma~\ref{lem:rev}; a component $C$ of $A^{*\prime}$ with $D(C;I(t),I(s))>0$ is handled by the reversed direction. If $|s\cap B(A^*)|\ge6$ the pair lies in $E$. In the reversed direction, with a certificate $C$ in a box of side at most $k-1$ and $D(C;I(t),I(s))>0$: if $|I(t)\cap B(C)|\ge6$ the pair lies in $E$; if $|I(t)\cap B(C)|=5$ then $q(C)=4$ and $|s\cap C|=0$. If $C$ has an empty row, the argument above applied to the pair $(I(t),I(s))$ gives $(I(t),I(s))\in F^*_k$, hence $(s,t)\in R(F^*_k)$; if $C$ has no empty row then $C^\prime=I(R\setminus B(C))$ has an empty row and $D(C^\prime;t,s)>0$ by Lemma~\ref{lem:rev}, and the original direction applied to $(s,t)$ with the certificate $C^\prime$ puts the pair in $F^*_k$ or in $E$ (no further reversal occurs, since $C^\prime$ has an empty row). Hence every forbidden pair lies in $F^*_k\cup R(F^*_k)\cup E$, where $E$ is the set of pairs having a certificate $A$ in a box of side at most $k-1$ with $|s\cap B(A)|\ge6$, or a certificate $C$ in such a box with $|I(t)\cap B(C)|\ge6$; $E$ is closed under $R$. Moreover $|F_b(w)|=\binom{N-5}{k-5}\binom{N-5}{k}$ for the three $5$-point shapes and $\binom{N-6}{k-5}\binom{N-7}{k}$ for the three $A_7$ shapes, the overlaps inside $F^*_k$ are $O(N^{2k-5})$, $|F^*_k\cap R(F^*_k)|=O(N^{2k-8})$, and $|E|=O(N^{2k-5})$ (for each translate and each of the at most $2^{(k-1)^2}$ subsets of the box the number of pairs with $|s\cap B(A)|\ge6$ is at most $2^b\binom{N}{k-6}\binom{N}{k}$). This proves Theorem~\ref{thm:growth}:
+For $b\in B_0$ and $w\in\mathbb Z_n^2$ let $F_b(w)$ be the set of pairs $(s,t)$ with $|s|=|t|=k$, $S_b+w\subseteq s$, $b+w\notin s$ for the three $A_7$ values of $b$, and $t\cap(A^{(b)}+w)=\emptyset$; every such pair has $D(A^{(b)}+w;s,t)=1$. Let $F^*_k=\bigcup_{b,w}F_b(w)$ and $R(F^*_k)=\{(s,t):(I(t),I(s))\in F^*_k\}$. Indeed, Lemma~\ref{lem:local} gives a certificate $A^*$ in a box of side at most $k-1$ with $q(A^*)\ge4$ and $D(A^*;s,t)>0$, or a certificate $C$ in such a box with $D(C;I(t),I(s))>0$ (the reversed direction). In the direction $(s,t)$ with certificate $A^*$: if $|s\cap B(A^*)|=5$ then $|t\cap A^*|+q(A^*)\le4$, so $q(A^*)=4$ and $|t\cap A^*|=0$. If $A^*$ has an empty row it lies in a box of side at most $q(A^*)=4$; Lemma~\ref{lem:six} gives $S:=s\cap B(A^*)=S_b+w$ with $A^{(b)}+w\subseteq A^*$; for the three $A_7$ values of $b$ one has $B(A_7)=B_0\ni b$, so $b+w\in B(A^{(b)})+w\subseteq B(A^*)\setminus S$ and $b+w\notin s$; and $t\cap(A^{(b)}+w)=\emptyset$ because $A^{(b)}+w\subseteq A^*$; hence $(s,t)\in F_b(w)\subseteq F^*_k$. If $A^*$ has no empty row then some row is full, $A^{*\prime}=I(R\setminus B(A^*))$ has an empty row and $D(A^{*\prime};I(t),I(s))>0$ by Lemma~\ref{lem:rev}; a component $C$ of $A^{*\prime}$ with $D(C;I(t),I(s))>0$ is handled by the reversed direction. If $|s\cap B(A^*)|\ge6$ the pair lies in $E$. In the reversed direction, with a certificate $C$ in a box of side at most $k-1$ and $D(C;I(t),I(s))>0$: if $|I(t)\cap B(C)|\ge6$ the pair lies in $E$; if $|I(t)\cap B(C)|=5$ then $q(C)=4$ and $|I(s)\cap C|=0$. If $C$ has an empty row, the argument above applied to the pair $(I(t),I(s))$ gives $(I(t),I(s))\in F^*_k$, hence $(s,t)\in R(F^*_k)$; if $C$ has no empty row then $C^\prime=I(R\setminus B(C))$ has an empty row and $D(C^\prime;s,t)>0$ by Lemma~\ref{lem:rev}, and the original direction applied to $(s,t)$ with the certificate $C^\prime$ puts the pair in $F^*_k$ or in $E$ (no further reversal occurs, since $C^\prime$ has an empty row). Hence every forbidden pair lies in $F^*_k\cup R(F^*_k)\cup E$, where $E$ is the set of pairs having a certificate $A$ in a box of side at most $k-1$ with $|s\cap B(A)|\ge6$, or a certificate $C$ in such a box with $|I(t)\cap B(C)|\ge6$; $E$ is closed under $R$. Moreover $|F_b(w)|=\binom{N-5}{k-5}\binom{N-5}{k}$ for the three $5$-point shapes and $\binom{N-6}{k-5}\binom{N-7}{k}$ for the three $A_7$ shapes, the overlaps inside $F^*_k$ are $O(N^{2k-5})$, $|F^*_k\cap R(F^*_k)|=O(N^{2k-8})$, and $|E|=O(N^{2k-5})$ (for each translate and each of the at most $2^{(k-1)^2}$ subsets of the box the number of pairs with $|s\cap B(A)|\ge6$ is at most $2^b\binom{N}{k-6}\binom{N}{k}$). This proves Theorem~\ref{thm:growth}:
 \[
 Z(n,k)\ge 2|F^*_k|-|F^*_k\cap R(F^*_k)|,\qquad Z(n,k)\le 2|F^*_k|+|E|.
 \]
@@ -355,11 +364,22 @@ $(s,t)\in G$ means that some box $B'$ contains a set $A$ with $D(A;s,t)>0$. Such
 $|s\cap B'|\ge5$, and whether $D(A;s,t)>0$ holds depends only on $s\cap B'$ and $t\cap B'$.
 \end{lemma}
 \begin{proof}
-The equivalence is the localization of Section~\ref{sec:weight6}. If $A\subseteq B'$ then
-$B(A)\subseteq B'$: a vertex $(x,y)$ with two of its three neighbours $(x,y),(x-1,y),(x,y-1)$ in $A$ is in $A$, or
-has $(x-1,y),(x,y-1)\in A$, and then its row and its column meet $B'$. So
-$D(A;s,t)=|s\cap B(A)|-|t\cap A|-q(A)$ is determined by $s\cap B'$ and $t\cap B'$. If $D(A;s,t)>0$, then
-$q(A)\ge4$, because $|B(A)|\le q(A)$ whenever $q(A)\le3$ (see the proof of Lemma~\ref{lem:local}); hence
+The equivalence is the localization of Section~\ref{sec:weight6}: by the cut criterion $T_n(s,t)=0$ iff
+$D(A;s,t)>0$ for some $A$, and by Lemma~\ref{lem:local} (with $k=6$) iff $D(A;s,t)>0$ for some $A$ inside a
+box $B'$, or $D(C;I(t),I(s))>0$ for some $C$ inside a box. If $A\subseteq B'$ then $B(A)\subseteq B'$: a vertex
+$(x,y)$ with two of its three neighbours $(x,y),(x-1,y),(x,y-1)$ in $A$ is in $A$, or has
+$(x-1,y),(x,y-1)\in A$, and then its row and its column meet $B'$. So
+$D(A;s,t)=|s\cap B(A)|-|t\cap A|-q(A)$ is determined by $s\cap B'$ and $t\cap B'$.
+
+If $D(A;s,t)>0$ then $q(A)\ge4$. Indeed, $D(A;s,t)\le|B(A)|-q(A)$, so $q(A)\le3$ would force
+$|B(A)|\le q(A)$. Since $n\ge6$ and $B'$ has side $5$, $B'$ misses a row of the torus, hence so does every
+component $A_i$ of $A$ (components of the auxiliary graph of Lemma~\ref{lem:local}). A component $A_i$ is connected and has an empty row,
+and $q(A_i)\le q(A)\le3<n$; as in the proof of Lemma~\ref{lem:local}, the occupied rows and columns of $A_i$ are
+then at most $q(A_i)$ in number and are cyclic intervals, so $A_i$ lies in a box of side at most $q(A_i)\le3$.
+The finite check of Lemma~\ref{lem:local} over the $512$ subsets of a $3\times3$ box (program
+\texttt{q3check.c}; also run over the $2^{25}$ subsets of a $5\times5$ box: $3{,}019$ nonempty sets with
+$q\le3$, none with $|B|>q$) gives $|B(A_i)|\le q(A_i)$. Since $q$ and $|B|$ are additive over components,
+$|B(A)|\le q(A)$, a contradiction. Hence $q(A)\ge4$, and then
 $|s\cap B'|\ge|s\cap B(A)|\ge q(A)+1\ge5$.
 \end{proof}
 
@@ -380,8 +400,9 @@ sets $\sigma\cup\{p\}$ with $p\notin V_\sigma$. Fix one full box $B_0$ for $\sig
 $V_\sigma$ holds at least four points of $\sigma$. If $|\sigma|=5$ then $\sigma\subseteq B_0$, and if $|\sigma|=6$ then
 $B_0$ misses at most one point of $\sigma$ and the box holds at least five; in both cases the box meets $B_0$. Hence
 $U_\sigma\cup V_\sigma$ lies in the $13\times13$ square $W_\sigma$ obtained by enlarging $B_0$ by four cells on each side.
-Since $13<n$, up to translation there are finitely many cores, their list does not depend on $n$ (it is the list in
-$\mathbb Z^2$), $|U_\sigma|$ and $|V_\sigma|$ do not depend on $n$, and each core has $N$ distinct translates. The same
+Since $13\le n$, up to translation there are finitely many cores, their list does not depend on $n$ (it is the list in
+$\mathbb Z^2$), $|U_\sigma|$ and $|V_\sigma|$ do not depend on $n$, and each core has $N$ distinct translates;
+and since $n\ge25$ the $25\times25$ squares used below embed in $\mathbb Z_n^2$. The same
 definitions apply to $t$.
 
 \emph{The term $|G|$.} By Lemma~\ref{lem:reach} a pair in $G$ has an $s$-full box, and membership depends only on
@@ -410,11 +431,13 @@ $|U_\sigma\cup V_\tau|=|U_\sigma|+|V_\tau|$, the sets $\tau\cap U_\sigma$ and $\
 do not depend on $e$ or, apart from the displayed $N$, on $n$. Summing over $e$ and over the $N$ translates, $|G\cap R(G)|$ is $N$ times a polynomial in $N$
 of degree at most $3$.
 
-Hence $Z(n,6)$ is $N$ times a polynomial in $N$ of degree at most $7$, the same for all $n\ge25$.
+Hence $Z(n,6)$ is $N$ times a polynomial in $N$ of degree at most $7$, the same for all $n\ge25$: writing
+$|G|=N\,A(N)$ and $|G\cap R(G)|=N\,B(N)$ with $A,B\in\mathbb Q[N]$, we have $Z(n,6)=Q(n^2)$ with
+$Q(N)=2N\,A(N)-N\,B(N)$ of degree at most $8$, and $Q(0)=0$.
 \end{proof}
 
 \begin{theorem}\label{thm:k6all}
-For every $n\ge25$, $Z(n,6)=P(N)$; with the exact values at $7\le n\le24$, $Z(n,6)=P(N)$ for every $n\ge7$.
+For every $n\ge25$, $Z(n,6)=P(N)$. Together with the computed values at $7\le n\le24$ (Table~\ref{tab:z6}), which also equal $P(n^2)$, this gives $Z(n,6)=P(N)$ for every $n\ge7$.
 \end{theorem}
 \begin{proof}
 Let $Q$ be the polynomial of Lemma~\ref{lem:poly}. The eight exact values at $n=25,\dots,32$ equal $P(n^2)$

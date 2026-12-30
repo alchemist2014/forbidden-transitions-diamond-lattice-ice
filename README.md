@@ -54,7 +54,7 @@ classification of its weight sectors.
 - `data/`: SECTOR_VALIDATION.json, MISSING_54_ENTRIES.csv, GENERAL_SECTOR_TESTS.csv,
   FORBIDDEN_WITNESSES.json
 - `verification/`: written proofs (flux conservation, cut/flow lemma, lower bound, complete
-  support theorem, majority-rule characterization), zcount3.c, flow3.c, EXACT_TABLE.md, and
+  support theorem, majority-rule characterization), zcount3.c, flow3.c, q3check.c, EXACT_TABLE.md, and
   LITERATURE_SEARCH_20261228.md (the literature search of December 2026)
 - `recount/`: recount.c, README.md and the raw r_*.txt outputs
 - `growth/`: z6.cpp and z6big.cpp (exact Z(n,6) = 2|G| - |G cap R(G)|), box6.c (6x6 box

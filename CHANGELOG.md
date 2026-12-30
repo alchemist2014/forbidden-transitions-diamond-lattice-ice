@@ -1,5 +1,26 @@
 # Changelog
 
+## v1.4.0 (2026-12-30) - review fixes
+- Two symbol slips in the reduction after Lemma 5 fixed: |s cap C| = 0 reads |I(s) cap C| = 0;
+  D(C'; t, s) > 0 reads D(C'; s, t) > 0.
+- Lemma 5: the four reduced certificates are written out (A_b for b in {(-2,3),(0,1),(0,3)} and
+  A_7), all with q = 4, B(A_b) = S_b, B(A_7) = B_0.
+- Lemma 6 (locality): the step q(A) >= 4 now has a proof: A is inside a box of side 5, which
+  misses a row when n >= 6, so each component A_i of A has an empty row and, as in the proof of
+  Lemma 3, lies in a box of side at most q(A_i) <= 3, where the 512-subset check gives
+  |B(A_i)| <= q(A_i); additivity over components gives |B(A)| <= q(A), a contradiction. The
+  check program is shipped as verification/q3check.c (3x3: 512 subsets, 160 with q <= 3, 159
+  nonempty, none with |B| > q; 5x5: 3,020 with q <= 3, 3,019 nonempty, none with |B| > q).
+- Lemma 7: Q(0) = 0 is derived from |G| = N A(N) and |G cap R(G)| = N B(N); the remark
+  "since 13 < n" is corrected to "since 13 <= n" plus "since n >= 25 the 25x25 squares embed".
+- Lemma 4: the reversed cut is given with its left part I(R \ B(A)) and right part I(L \ A);
+  the cut capacity is written D - r(A) + e(A, R \ B) + c(B) (the D - r(A) term was missing in the
+  Lemma 4 proof of v19; the statement and the conclusion are unchanged).
+- Wording: v = (a, b) named in the translate-intersection parenthetical; Theorem 7 statement
+  says the values at 7 <= n <= 24 are computed and equal P(n^2); "components of the auxiliary
+  graph of Lemma 3"; q3check.c listed in the reproducibility paragraph and in README.
+- No result, value or credit changed.
+
 ## v1.3.2 (2026-12-29) - new proof that Z(n,6) is a polynomial
 - Lemmas 6 and 7 replaced. The previous argument treated the sixth point of s as if it interacted with only
   one of the two clusters. The new proof splits each state into its core (the points in 5x5 boxes holding at
